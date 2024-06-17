@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Posts.Web.Models.Requests.PostLike;
 
-public class DeletePostLikeRequestModel
+public class DeletePostLikeRequest
 {
     [FromRoute]
     public string Id { get; set; }

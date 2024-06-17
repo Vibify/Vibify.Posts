@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Posts.Web.Models.Requests.PostComment;
 
-public class UpdatePostCommentRequestModel
+public class UpdatePostCommentRequest
 {
     [FromRoute]
     public string PostId { get; set; }

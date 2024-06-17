@@ -2,11 +2,11 @@
 
 namespace InstaConnect.Posts.Web.Models.Requests.Post;
 
-public class UpdatePostRequestModel
+public class UpdatePostRequest
 {
     [FromRoute]
     public string PostId { get; set; }
 
     [FromBody]
-    public UpdatePostBodyRequestModel UpdatePostBodyRequestModel { get; set; }
+    public UpdatePostBodyRequest UpdatePostBodyRequest { get; set; }
 }
