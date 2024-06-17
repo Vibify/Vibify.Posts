@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Posts.Web.Models.Requests.PostLike;
 
-public class GetPostLikeByIdRequestModel
+public class GetPostLikeByIdRequest
 {
     [FromRoute]
     public string Id { get; set; }

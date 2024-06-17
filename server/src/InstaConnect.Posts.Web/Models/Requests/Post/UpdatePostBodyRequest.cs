@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Posts.Web.Models.Requests.Post;
 
-public class AddPostRequestModel
+public class UpdatePostBodyRequest
 {
     public string Title { get; set; }
 

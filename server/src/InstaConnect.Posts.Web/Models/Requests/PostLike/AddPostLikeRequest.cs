@@ -1,6 +1,6 @@
 ﻿namespace InstaConnect.Posts.Web.Models.Requests.PostLike;
 
-public class AddPostLikeRequestModel
+public class AddPostLikeRequest
 {
     public string PostId { get; set; }
 }

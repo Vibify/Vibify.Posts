@@ -2,7 +2,7 @@
 
 namespace InstaConnect.Posts.Web.Models.Requests.Post;
 
-public class GetPostByIdRequestModel
+public class DeletePostRequest
 {
     [FromRoute]
     public string Id { get; set; }
