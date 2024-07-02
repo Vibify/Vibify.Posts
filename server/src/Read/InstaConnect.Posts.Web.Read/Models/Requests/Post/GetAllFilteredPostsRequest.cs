@@ -1,10 +1,13 @@
 ﻿using InstaConnect.Shared.Web.Models.Filters;
 using Microsoft.AspNetCore.Mvc;
 
-namespace InstaConnect.Posts.Web.Models.Requests.Post;
+namespace InstaConnect.Posts.Web.Read.Models.Requests.Post;
 
-public class GetPostsCollectionRequest : CollectionRequest
+public class GetAllFilteredPostsRequest : CollectionRequest
 {
+    [FromQuery(Name = "userId")]
+    public string UserId { get; set; } = string.Empty;
+
     [FromQuery(Name = "userName")]
     public string UserName { get; set; } = string.Empty;
 
