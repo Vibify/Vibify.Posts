@@ -15,7 +15,7 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 
 namespace InstaConnect.Posts.Web.UnitTests.Features.PostComments.Controllers.v1;
-public class PostCommentControllerUnitTests : BasePostUnitTest
+public class PostCommentControllerUnitTests : BasePostCommentUnitTest
 {
     private readonly PostCommentController _postCommentController;
 
