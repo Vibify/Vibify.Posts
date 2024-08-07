@@ -133,13 +133,13 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
     }
 
     [Fact]
-    public void TestValidate_ShouldHaveAnErrorForDescription_WhenDecriptionIsNull()
+    public void TestValidate_ShouldHaveAnErrorForContent_WhenContentIsNull()
     {
         // Arrange
         var command = new UpdatePostCommand(
             ValidId,
             ValidCurrentUserId,
-            ValidContent,
+            ValidTitle,
             null!
         );
 
@@ -160,7 +160,7 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
         var command = new UpdatePostCommand(
             ValidId,
             ValidCurrentUserId,
-            ValidContent,
+            ValidTitle,
             Faker.Random.AlphaNumeric(length)
         );
 
