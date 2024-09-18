@@ -171,7 +171,7 @@ public class AddPostCommentIntegrationTests : BasePostCommentIntegrationTest
         var existingUserId = await CreateUserAsync(CancellationToken);
         var existingPostId = await CreatePostAsync(existingUserId, CancellationToken);
         var command = new AddPostCommentCommand(
-            existingPostId,
+            existingUserId,
             InvalidPostId,
             ValidAddContent
         );
