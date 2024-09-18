@@ -163,7 +163,7 @@ public abstract class BasePostCommentIntegrationTest : BaseSharedIntegrationTest
 
         if (dbContext.PostComments.Any())
         {
-            await dbContext.Posts.ExecuteDeleteAsync(CancellationToken);
+            await dbContext.PostComments.ExecuteDeleteAsync(CancellationToken);
         }
 
         if (dbContext.Posts.Any())
