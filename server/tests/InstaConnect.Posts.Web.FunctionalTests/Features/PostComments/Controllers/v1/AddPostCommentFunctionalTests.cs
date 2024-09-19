@@ -170,6 +170,24 @@ public class AddPostCommentFunctionalTests : BasePostCommentFunctionalTest
     }
 
     [Fact]
+    public async Task AddAsync_ShouldReturnNotFoundResponse_WhenPostIdIsInvalid()
+    {
+        // Arrange
+        var existingUserId = await CreateUserAsync(CancellationToken);
+        var existingPostId = await CreatePostAsync(existingUserId, CancellationToken);
+        var request = new AddPostCommentBindingModel(InvalidPostId, ValidAddContent);
+
+        ValidJwtConfig[ClaimTypes.NameIdentifier] = existingUserId;
+
+        // Act
+        HttpClient.SetFakeJwtBearerToken(ValidJwtConfig);
+        var response = await HttpClient.PostAsJsonAsync(ApiRoute, request, CancellationToken);
+
+        // Assert
+        response.Should().Match<HttpResponseMessage>(m => m.StatusCode == HttpStatusCode.NotFound);
+    }
+
+    [Fact]
     public async Task AddAsync_ShouldReturnOkResponse_WhenRequestIsValid()
     {
         // Arrange
