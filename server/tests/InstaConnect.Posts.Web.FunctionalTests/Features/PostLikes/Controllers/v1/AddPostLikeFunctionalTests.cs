@@ -149,7 +149,7 @@ public class AddPostLikeFunctionalTests : BasePostLikeFunctionalTest
     }
 
     [Fact]
-    public async Task AddAsync_ShouldReturnBadRequestResponse_WhenPostLikeAlreadyExistsIsInvalid()
+    public async Task AddAsync_ShouldReturnBadRequestResponse_WhenPostLikeAlreadyExists()
     {
         // Arrange
         var existingUserId = await CreateUserAsync(CancellationToken);
