@@ -1,4 +1,4 @@
-﻿namespace InstaConnect.Posts.Business.Features.PostComments.Utilities;
+﻿namespace InstaConnect.Posts.Common.Features.PostComments.Utilities;
 
 public class PostCommentBusinessConfigurations
 {
