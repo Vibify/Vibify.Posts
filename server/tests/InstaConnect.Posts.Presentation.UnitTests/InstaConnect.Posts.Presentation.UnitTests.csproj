@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -24,8 +24,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\src\Services\Posts\InstaConnect.Posts.Common\InstaConnect.Posts.Common.csproj" />
-    <ProjectReference Include="..\..\..\..\src\Services\Posts\InstaConnect.Posts.Web\InstaConnect.Posts.Web.csproj" />
-    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Business.IntegrationTests\InstaConnect.Shared.Business.IntegrationTests.csproj" />
+    <ProjectReference Include="..\..\..\..\src\Services\Posts\InstaConnect.Posts.Presentation\InstaConnect.Posts.Presentation.csproj" />
+    <ProjectReference Include="..\..\Shared\InstaConnect.Shared.Presentation.UnitTests\InstaConnect.Shared.Presentation.UnitTests.csproj" />
   </ItemGroup>
 
   <ItemGroup>
