@@ -13,8 +13,10 @@ namespace InstaConnect.Posts.Data.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddDataServices(this IServiceCollection serviceCollection, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(this IServiceCollection serviceCollection, IConfiguration configuration)
     {
+        var currentAssembly = typeof(ServiceCollectionExtensions).Assembly;
+
         serviceCollection
             .AddDatabaseContext<PostsContext>(configuration);
 
@@ -27,7 +29,9 @@ public static class ServiceCollectionExtensions
 
         serviceCollection
             .AddScoped<IDatabaseSeeder, DatabaseSeeder>()
-            .AddUnitOfWork<PostsContext>();
+            .AddUnitOfWork<PostsContext>()
+            .AddMessageBroker(configuration, currentAssembly)
+            .AddJwtBearer(configuration);
 
         return serviceCollection;
     }

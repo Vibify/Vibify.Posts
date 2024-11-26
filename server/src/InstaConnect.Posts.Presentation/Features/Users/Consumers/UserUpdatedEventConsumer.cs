@@ -4,7 +4,7 @@ using InstaConnect.Shared.Business.Contracts.Users;
 using InstaConnect.Shared.Data.Abstractions;
 using MassTransit;
 
-namespace InstaConnect.Posts.Business.Features.Users.Consumers;
+namespace InstaConnect.Follows.Web.Features.Users.Consumers;
 
 internal class UserUpdatedEventConsumer : IConsumer<UserUpdatedEvent>
 {

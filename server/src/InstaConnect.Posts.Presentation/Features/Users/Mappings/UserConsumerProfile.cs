@@ -2,7 +2,7 @@
 using InstaConnect.Posts.Data.Features.Users.Models.Entitites;
 using InstaConnect.Shared.Business.Contracts.Users;
 
-namespace InstaConnect.Posts.Business.Features.Users.Mappings;
+namespace InstaConnect.Follows.Web.Features.Users.Mappings;
 internal class UserConsumerProfile : Profile
 {
     public UserConsumerProfile()
