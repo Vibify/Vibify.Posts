@@ -2,7 +2,7 @@
 
 public class PostRoutes
 {
-    public const string Resource = "api/v{version:apiVersion}/post";
+    public const string Resource = "api/v{version:apiVersion}/posts";
 
     public const string Id = "{id}";
 
