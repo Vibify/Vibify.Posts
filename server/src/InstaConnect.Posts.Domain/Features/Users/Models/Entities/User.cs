@@ -1,10 +1,10 @@
-﻿using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entitites;
-using InstaConnect.Posts.Domain.Features.PostComments.Models.Entitites;
-using InstaConnect.Posts.Domain.Features.PostLikes.Models.Entitites;
-using InstaConnect.Posts.Domain.Features.Posts.Models.Entitites;
+﻿using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entities;
+using InstaConnect.Posts.Domain.Features.PostComments.Models.Entities;
+using InstaConnect.Posts.Domain.Features.PostLikes.Models.Entities;
+using InstaConnect.Posts.Domain.Features.Posts.Models.Entities;
 using InstaConnect.Shared.Domain.Models.Base;
 
-namespace InstaConnect.Posts.Domain.Features.Users.Models.Entitites;
+namespace InstaConnect.Posts.Domain.Features.Users.Models.Entities;
 
 public class User : BaseEntity
 {

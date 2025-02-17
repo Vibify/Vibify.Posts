@@ -1,6 +1,6 @@
-﻿using InstaConnect.Posts.Domain.Features.PostComments.Models.Entitites;
+﻿using InstaConnect.Posts.Domain.Features.PostComments.Models.Entities;
 
-namespace InstaConnect.Posts.Domain.Features.PostComments.Abstract;
+namespace InstaConnect.Posts.Domain.Features.PostComments.Abstractions;
 public interface IPostCommentWriteRepository
 {
     void Add(PostComment postComment);

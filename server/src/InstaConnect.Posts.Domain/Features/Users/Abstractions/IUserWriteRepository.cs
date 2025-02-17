@@ -1,6 +1,6 @@
-﻿using InstaConnect.Posts.Domain.Features.Users.Models.Entitites;
+﻿using InstaConnect.Posts.Domain.Features.Users.Models.Entities;
 
-namespace InstaConnect.Posts.Domain.Features.Users.Abstract;
+namespace InstaConnect.Posts.Domain.Features.Users.Abstractions;
 public interface IUserWriteRepository
 {
     void Add(User user);

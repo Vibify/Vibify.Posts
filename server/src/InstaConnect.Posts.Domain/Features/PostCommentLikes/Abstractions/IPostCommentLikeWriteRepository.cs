@@ -1,6 +1,6 @@
-﻿using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entitites;
+﻿using InstaConnect.Posts.Domain.Features.PostCommentLikes.Models.Entities;
 
-namespace InstaConnect.Posts.Domain.Features.PostCommentLikes.Abstract;
+namespace InstaConnect.Posts.Domain.Features.PostCommentLikes.Abstractions;
 public interface IPostCommentLikeWriteRepository
 {
     void Add(PostCommentLike postCommentLike);

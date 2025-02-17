@@ -1,6 +1,6 @@
-﻿using InstaConnect.Posts.Domain.Features.Posts.Models.Entitites;
+﻿using InstaConnect.Posts.Domain.Features.Posts.Models.Entities;
 
-namespace InstaConnect.Posts.Domain.Features.Posts.Abstract;
+namespace InstaConnect.Posts.Domain.Features.Posts.Abstractions;
 public interface IPostWriteRepository
 {
     void Add(Post post);
