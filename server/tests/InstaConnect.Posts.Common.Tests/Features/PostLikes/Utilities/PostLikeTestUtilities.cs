@@ -1,8 +1,8 @@
-﻿namespace InstaConnect.Posts.Common.Features.PostCommentLikes.Utilities;
+﻿namespace InstaConnect.Posts.Common.Tests.Features.PostLikes.Utilities;
 
-public class PostCommentLikeTestUtilities : SharedTestUtilities
+public class PostLikeTestUtilities : SharedTestUtilities
 {
-    public static readonly string InvalidId = GetAverageString(PostCommentLikeConfigurations.IdMaxLength, PostCommentLikeConfigurations.IdMinLength);
+    public static readonly string InvalidId = GetAverageString(PostLikeConfigurations.IdMaxLength, PostLikeConfigurations.IdMinLength);
 
     public static readonly int ValidPageValue = 1;
     public static readonly int ValidPageSizeValue = 20;
