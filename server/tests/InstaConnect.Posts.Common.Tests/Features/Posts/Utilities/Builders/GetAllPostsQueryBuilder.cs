@@ -40,44 +40,9 @@ public class GetAllPostsQueryBuilder
         return this;
     }
 
-    public GetAllPostsQueryBuilder WithDifferentCaseUserId(string userId)
-    {
-        _objectBuilder.With(p => p.Filter.UserId, DataFaker.GetDifferentCaseString(userId));
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithInvalidUserId()
-    {
-        _objectBuilder.With(p => p.Filter.UserId, UserDataFaker.GetInvalidId());
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithoutUserId()
-    {
-        _objectBuilder.Without(p => p.Filter.UserId);
-
-        return this;
-    }
-
     public GetAllPostsQueryBuilder WithUserName(string userName)
     {
         _objectBuilder.With(p => p.Filter.UserName, userName);
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithDifferentCaseUserName(string userName)
-    {
-        _objectBuilder.With(p => p.Filter.UserName, DataFaker.GetDifferentCaseString(userName));
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithoutUserName()
-    {
-        _objectBuilder.Without(p => p.Filter.UserName);
 
         return this;
     }
@@ -89,27 +54,6 @@ public class GetAllPostsQueryBuilder
         return this;
     }
 
-    public GetAllPostsQueryBuilder WithDifferentCaseTitle(string title)
-    {
-        _objectBuilder.With(p => p.Filter.Title, DataFaker.GetDifferentCaseString(title));
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithPrefixTitle(string title)
-    {
-        _objectBuilder.With(p => p.Filter.Title, DataFaker.GetPrefixString(title));
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithoutTitle()
-    {
-        _objectBuilder.Without(p => p.Filter.Title);
-
-        return this;
-    }
-
     public GetAllPostsQueryBuilder WithPage(int page)
     {
         _objectBuilder.With(p => p.Pagination.Page, page);
@@ -117,23 +61,9 @@ public class GetAllPostsQueryBuilder
         return this;
     }
 
-    public GetAllPostsQueryBuilder WithoutPage()
-    {
-        _objectBuilder.Without(p => p.Pagination.Page);
-
-        return this;
-    }
-
     public GetAllPostsQueryBuilder WithPageSize(int pageSize)
     {
         _objectBuilder.With(p => p.Pagination.PageSize, pageSize);
-
-        return this;
-    }
-
-    public GetAllPostsQueryBuilder WithoutPageSize()
-    {
-        _objectBuilder.Without(p => p.Pagination.PageSize);
 
         return this;
     }

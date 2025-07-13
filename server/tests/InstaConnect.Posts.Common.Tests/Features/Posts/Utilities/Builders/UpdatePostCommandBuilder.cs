@@ -37,51 +37,9 @@ public class UpdatePostCommandBuilder
         return this;
     }
 
-    public UpdatePostCommandBuilder WithDifferentCaseId(string id)
-    {
-        _objectBuilder.With(p => p.Id, DataFaker.GetDifferentCaseString(id));
-
-        return this;
-    }
-
-    public UpdatePostCommandBuilder WithInvalidId()
-    {
-        _objectBuilder.With(p => p.Id, PostDataFaker.GetInvalidId());
-
-        return this;
-    }
-
-    public UpdatePostCommandBuilder WithoutId()
-    {
-        _objectBuilder.Without(p => p.Id);
-
-        return this;
-    }
-
     public UpdatePostCommandBuilder WithUserId(string userId)
     {
         _objectBuilder.With(p => p.CurrentUserId, userId);
-
-        return this;
-    }
-
-    public UpdatePostCommandBuilder WithDifferentCaseUserId(string userId)
-    {
-        _objectBuilder.With(p => p.CurrentUserId, DataFaker.GetDifferentCaseString(userId));
-
-        return this;
-    }
-
-    public UpdatePostCommandBuilder WithInvalidUserId()
-    {
-        _objectBuilder.With(p => p.CurrentUserId, UserDataFaker.GetInvalidId());
-
-        return this;
-    }
-
-    public UpdatePostCommandBuilder WithoutUserId()
-    {
-        _objectBuilder.Without(p => p.CurrentUserId);
 
         return this;
     }
@@ -93,23 +51,9 @@ public class UpdatePostCommandBuilder
         return this;
     }
 
-    public UpdatePostCommandBuilder WithoutTitle()
-    {
-        _objectBuilder.Without(p => p.Title);
-
-        return this;
-    }
-
     public UpdatePostCommandBuilder WithContent(string content)
     {
         _objectBuilder.With(p => p.Content, content);
-
-        return this;
-    }
-
-    public UpdatePostCommandBuilder WithoutContent()
-    {
-        _objectBuilder.Without(p => p.Content);
 
         return this;
     }
