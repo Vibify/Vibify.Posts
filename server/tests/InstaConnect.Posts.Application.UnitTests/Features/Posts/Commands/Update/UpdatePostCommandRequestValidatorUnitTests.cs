@@ -1,4 +1,6 @@
-﻿using InstaConnect.Posts.Application.Features.Posts.Commands.Update;
+﻿using InstaConnect.Common.Tests.Utilities.Types.Strings.Base;
+using InstaConnect.Posts.Application.Features.Posts.Commands.Delete;
+using InstaConnect.Posts.Application.Features.Posts.Commands.Update;
 using InstaConnect.Posts.Common.Tests.Features.Posts.Utilities.Assertions;
 using InstaConnect.Posts.Common.Tests.Features.Posts.Utilities.DataAttributes;
 using InstaConnect.Posts.Common.Tests.Features.Posts.Utilities.DataAttributes.Content;
@@ -6,18 +8,23 @@ using InstaConnect.Posts.Common.Tests.Features.Posts.Utilities.DataAttributes.Id
 using InstaConnect.Posts.Common.Tests.Features.Posts.Utilities.DataAttributes.Title;
 using InstaConnect.Posts.Common.Tests.Features.Users.Utilities.DataAttributes;
 using InstaConnect.Posts.Common.Tests.Features.Users.Utilities.DataAttributes.Id;
+using InstaConnect.Posts.Domain.Features.Users.Models.Entities;
 
 namespace InstaConnect.Posts.Application.UnitTests.Features.Posts.Commands.Update;
 
-public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
+public class UpdatePostCommandRequestValidatorUnitTests : BasePostUnitTest
 {
-    private readonly UpdatePostCommandBuilder _commandBuilder;
-    private readonly UpdatePostCommandValidator _commandValidator;
+    private readonly UpdatePostCommandRequest _request;
+    private readonly UpdatePostCommandRequestBuilder _requestBuilder;
 
-    public UpdatePostCommandValidatorUnitTests()
+    private readonly UpdatePostCommandRequestValidator _requestValidator;
+
+    public UpdatePostCommandRequestValidatorUnitTests()
     {
-        _commandBuilder = new();
-        _commandValidator = new();
+        _requestBuilder = new();
+        _request = _requestBuilder.Create();
+
+        _requestValidator = new();
     }
 
     [Theory]
@@ -25,13 +32,14 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
     [PostIdEmptyWithMessageData]
     [PostIdTooShortWithMessageData]
     [PostIdTooLongWithMessageData]
-    public void TestValidate_ShouldHaveAnError_WhenIdIsInvalid(string id, string errorMessage)
+    public void TestValidate_ShouldHaveAnError_WhenIdIsInvalid(
+        IStringTransformer transformer, string errorMessage)
     {
         // Arrange
-        var request = _commandBuilder.WithId(id).Create();
+        var request = _requestBuilder.WithId(_request.Id, transformer).Create();
 
         // Act
-        var result = _commandValidator.TestValidate(request);
+        var result = _requestValidator.TestValidate(request);
 
         // Assert
         result.ShouldHaveValidationErrorForId(errorMessage);
@@ -42,13 +50,14 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
     [UserIdEmptyWithMessageData]
     [UserIdTooShortWithMessageData]
     [UserIdTooLongWithMessageData]
-    public void TestValidate_ShouldHaveAnError_WhenUserIdIsInvalid(string userId, string errorMessage)
+    public void TestValidate_ShouldHaveAnError_WhenUserIdIsInvalid(
+        IStringTransformer transformer, string errorMessage)
     {
         // Arrange
-        var request = _commandBuilder.WithUserId(userId).Create();
+        var request = _requestBuilder.WithUserId(_request.Id, transformer).Create();
 
         // Act
-        var result = _commandValidator.TestValidate(request);
+        var result = _requestValidator.TestValidate(request);
 
         // Assert
         result.ShouldHaveValidationErrorForUserId(errorMessage);
@@ -59,13 +68,14 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
     [PostTitleEmptyWithMessageData]
     [PostTitleTooShortWithMessageData]
     [PostTitleTooLongWithMessageData]
-    public void TestValidate_ShouldHaveAnError_WhenTitleIsInvalid(string title, string errorMessage)
+    public void TestValidate_ShouldHaveAnError_WhenTitleIsInvalid(
+        IStringTransformer transformer, string errorMessage)
     {
         // Arrange
-        var request = _commandBuilder.WithTitle(title).Create();
+        var request = _requestBuilder.WithTitle(_request.Title, transformer).Create();
 
         // Act
-        var result = _commandValidator.TestValidate(request);
+        var result = _requestValidator.TestValidate(request);
 
         // Assert
         result.ShouldHaveValidationErrorForTitle(errorMessage);
@@ -76,13 +86,14 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
     [PostContentEmptyWithMessageData]
     [PostContentTooShortWithMessageData]
     [PostContentTooLongWithMessageData]
-    public void TestValidate_ShouldHaveAnError_WhenContentIsInvalid(string content, string errorMessage)
+    public void TestValidate_ShouldHaveAnError_WhenContentIsInvalid(
+        IStringTransformer transformer, string errorMessage)
     {
         // Arrange
-        var request = _commandBuilder.WithContent(content).Create();
+        var request = _requestBuilder.WithContent(_request.Content, transformer).Create();
 
         // Act
-        var result = _commandValidator.TestValidate(request);
+        var result = _requestValidator.TestValidate(request);
 
         // Assert
         result.ShouldHaveValidationErrorForContent(errorMessage);
@@ -91,11 +102,8 @@ public class UpdatePostCommandValidatorUnitTests : BasePostUnitTest
     [Fact]
     public void TestValidate_ShouldNotHaveAnyValidationsErrors_WhenRequestIsValid()
     {
-        // Arrange
-        var request = _commandBuilder.Create();
-
         // Act
-        var result = _commandValidator.TestValidate(request);
+        var result = _requestValidator.TestValidate(_request);
 
         // Assert
         result.ShouldNotHaveAnyValidationErrorProperties();
