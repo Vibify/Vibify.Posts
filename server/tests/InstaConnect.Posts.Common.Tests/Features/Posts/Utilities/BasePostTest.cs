@@ -26,11 +26,11 @@ public abstract class BasePostTest
 
     protected BasePostTest()
     {
-        UserBuilderFactory = new UserBuilderFactory();
+        UserBuilderFactory = new();
         UserBuilder = UserBuilderFactory.Create();
         User = UserBuilder.Create();
 
-        PostBuilderFactory = new PostBuilderFactory();
+        PostBuilderFactory = new();
         PostBuilder = PostBuilderFactory.Create(User);
         Post = PostBuilder.Create();
 
