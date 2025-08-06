@@ -3,14 +3,14 @@ using InstaConnect.Common.Tests.Utilities.Builders;
 
 namespace InstaConnect.Users.Common.Tests.Features.Users.Utilities.Builders.UpdateApiRequest;
 
-public class UpdateUserEventRequestBuilderFactory
+public class UserUpdatedEventRequestBuilderFactory
 {
     private readonly ObjectBuilderFactory<UserUpdatedEventRequest> _objectBuilderFactory = new();
 
-    public UpdateUserEventRequestBuilder Create()
+    public UserUpdatedEventRequestBuilder Create(User user)
     {
         var objectBuilder = _objectBuilderFactory.Create();
-        var requestBuilder = new UpdateUserEventRequestBuilder(objectBuilder);
+        var requestBuilder = new UserUpdatedEventRequestBuilder(objectBuilder, user);
 
         return requestBuilder;
     }

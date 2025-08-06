@@ -3,14 +3,14 @@ using InstaConnect.Common.Tests.Utilities.Builders;
 
 namespace InstaConnect.Users.Common.Tests.Features.Users.Utilities.Builders.DeleteApiRequest;
 
-public class DeleteUserEventRequestBuilderFactory
+public class UserDeletedEventRequestBuilderFactory
 {
     private readonly ObjectBuilderFactory<UserDeletedEventRequest> _objectBuilderFactory = new();
 
-    public DeleteUserEventRequestBuilder Create()
+    public UserDeletedEventRequestBuilder Create(User user)
     {
         var objectBuilder = _objectBuilderFactory.Create();
-        var requestBuilder = new DeleteUserEventRequestBuilder(objectBuilder);
+        var requestBuilder = new UserDeletedEventRequestBuilder(objectBuilder, user);
 
         return requestBuilder;
     }

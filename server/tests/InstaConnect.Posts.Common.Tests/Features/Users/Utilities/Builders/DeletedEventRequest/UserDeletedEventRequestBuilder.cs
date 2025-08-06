@@ -5,18 +5,18 @@ using InstaConnect.Posts.Common.Tests.Features.Users.Utilities;
 
 namespace InstaConnect.Users.Common.Tests.Features.Users.Utilities.Builders.DeleteApiRequest;
 
-public class DeleteUserEventRequestBuilder
+public class UserDeletedEventRequestBuilder
 {
     private readonly ObjectBuilder<UserDeletedEventRequest> _objectBuilder;
 
-    public DeleteUserEventRequestBuilder(ObjectBuilder<UserDeletedEventRequest> objectBuilder)
+    public UserDeletedEventRequestBuilder(ObjectBuilder<UserDeletedEventRequest> objectBuilder, User user)
     {
         _objectBuilder = objectBuilder;
 
-        WithId(UserDataFaker.GetId());
+        WithId(user.Id);
     }
 
-    public DeleteUserEventRequestBuilder WithId(string id, IStringTransformer? transformer = null)
+    public UserDeletedEventRequestBuilder WithId(string id, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.Id, id, transformer);
 

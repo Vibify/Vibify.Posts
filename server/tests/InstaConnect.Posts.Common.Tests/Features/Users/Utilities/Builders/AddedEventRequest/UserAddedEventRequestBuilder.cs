@@ -3,13 +3,13 @@ using InstaConnect.Common.Tests.Utilities.Builders;
 using InstaConnect.Common.Tests.Utilities.DataAttributes.Strings.Base;
 using InstaConnect.Posts.Common.Tests.Features.Users.Utilities;
 
-namespace InstaConnect.Users.Common.Tests.Features.Users.Utilities.Builders.UpdateApiRequest;
+namespace InstaConnect.Users.Common.Tests.Features.Users.Utilities.Builders.AddApiRequest;
 
-public class UpdateUserEventRequestBuilder
+public class UserAddedEventRequestBuilder
 {
-    private readonly ObjectBuilder<UserUpdatedEventRequest> _objectBuilder;
+    private readonly ObjectBuilder<UserAddedEventRequest> _objectBuilder;
 
-    public UpdateUserEventRequestBuilder(ObjectBuilder<UserUpdatedEventRequest> objectBuilder)
+    public UserAddedEventRequestBuilder(ObjectBuilder<UserAddedEventRequest> objectBuilder)
     {
         _objectBuilder = objectBuilder;
 
@@ -21,21 +21,21 @@ public class UpdateUserEventRequestBuilder
         WithProfileImage(UserDataFaker.GetProfileImage());
     }
 
-    public UpdateUserEventRequestBuilder WithId(string id, IStringTransformer? transformer = null)
+    public UserAddedEventRequestBuilder WithId(string id, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.Id, id, transformer);
 
         return this;
     }
 
-    public UpdateUserEventRequestBuilder WithName(string name, IStringTransformer? transformer = null)
+    public UserAddedEventRequestBuilder WithName(string name, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.Name, name, transformer);
 
         return this;
     }
 
-    public UpdateUserEventRequestBuilder WithFirstName(string firstName, IStringTransformer? transformer = null)
+    public UserAddedEventRequestBuilder WithFirstName(string firstName, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.FirstName, firstName, transformer);
 
@@ -43,28 +43,28 @@ public class UpdateUserEventRequestBuilder
 
     }
 
-    public UpdateUserEventRequestBuilder WithLastName(string lastName, IStringTransformer? transformer = null)
+    public UserAddedEventRequestBuilder WithLastName(string lastName, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.LastName, lastName, transformer);
 
         return this;
     }
 
-    public UpdateUserEventRequestBuilder WithEmail(string email, IStringTransformer? transformer = null)
+    public UserAddedEventRequestBuilder WithEmail(string email, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.Email, email, transformer);
 
         return this;
     }
 
-    public UpdateUserEventRequestBuilder WithProfileImage(string profileImage, IStringTransformer? transformer = null)
+    public UserAddedEventRequestBuilder WithProfileImage(string? profileImage, IStringTransformer? transformer = null)
     {
         _objectBuilder.With(p => p.ProfileImage, profileImage, transformer);
 
         return this;
     }
 
-    public UserUpdatedEventRequest Create()
+    public UserAddedEventRequest Create()
     {
         return _objectBuilder.Create();
     }

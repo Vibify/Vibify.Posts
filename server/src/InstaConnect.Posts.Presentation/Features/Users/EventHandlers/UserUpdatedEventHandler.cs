@@ -5,12 +5,12 @@ using InstaConnect.Users.Application.Features.Users.Commands.Delete;
 
 namespace InstaConnect.Posts.Presentation.Features.Users.Consumers;
 
-internal class UserUpdatedEventConsumer : IConsumer<UserUpdatedEventRequest>
+internal class UserUpdatedEventHandler : IConsumer<UserUpdatedEventRequest>
 {
     private readonly IApplicationMapper _applicationMapper;
     private readonly IApplicationSender _applicationSender;
 
-    public UserUpdatedEventConsumer(
+    public UserUpdatedEventHandler(
         IApplicationMapper applicationMapper,
         IApplicationSender applicationSender)
     {
