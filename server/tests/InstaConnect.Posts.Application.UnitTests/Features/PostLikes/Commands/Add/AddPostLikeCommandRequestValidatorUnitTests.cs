@@ -62,24 +62,6 @@ public class AddPostLikeCommandRequestValidatorUnitTests : BasePostLikeApplicati
         result.ShouldHaveValidationErrorForUserId(errorMessage);
     }
 
-    [Theory]
-    [PostLikeContentNullWithMessageData]
-    [PostLikeContentEmptyWithMessageData]
-    [PostLikeContentTooShortWithMessageData]
-    [PostLikeContentTooLongWithMessageData]
-    public void TestValidate_ShouldHaveAnError_WhenContentIsInvalid(
-        IStringTransformer transformer, string errorMessage)
-    {
-        // Arrange
-        var request = _requestBuilder.WithContent(_request.Content, transformer).Create();
-
-        // Act
-        var result = _requestValidator.TestValidate(request);
-
-        // Assert
-        result.ShouldHaveValidationErrorForContent(errorMessage);
-    }
-
     [Fact]
     public void TestValidate_ShouldNotHaveAnyValidationsErrors_WhenRequestIsValid()
     {

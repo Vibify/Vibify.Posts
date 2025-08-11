@@ -1,79 +1,59 @@
-﻿using InstaConnect.Posts.Application.Features.PostCommentLikes.Commands.Add;
+﻿using InstaConnect.Common.Tests.Utilities.Assertions;
+using InstaConnect.PostCommentLikes.Common.Tests.Features.PostCommentLikes.Utilities;
+using InstaConnect.PostCommentLikes.Common.Tests.Features.PostCommentLikes.Utilities.Assertions;
+using InstaConnect.PostCommentLikes.Common.Tests.Features.PostCommentLikes.Utilities.Builders.AddApiRequest;
+using InstaConnect.PostCommentLikes.Presentation.Features.PostCommentLikes.Controllers.v1;
+using InstaConnect.PostCommentLikes.Presentation.Features.PostCommentLikes.Models.Requests;
+using InstaConnect.PostCommentLikes.Presentation.UnitTests.Features.PostCommentLikes.Utilities;
 
-namespace InstaConnect.Posts.Presentation.UnitTests.Features.PostCommentLikes.Controllers.v1;
+namespace InstaConnect.PostCommentLikes.Presentation.UnitTests.Features.PostCommentLikes.Controllers.v1;
 
-public class AddPostCommentLikeControllerUnitTests : BasePostCommentLikeUnitTest
+public class AddPostCommentLikeControllerUnitTests : BasePostCommentLikePresentationUnitTest
 {
+    private readonly AddPostCommentLikeApiRequestBuilderFactory _requestBuilderFactory;
+    private readonly AddPostCommentLikeApiRequestBuilder _requestBuilder;
+    private readonly AddPostCommentLikeApiRequest _request;
+
     private readonly PostCommentLikeController _postCommentLikeController;
 
     public AddPostCommentLikeControllerUnitTests()
     {
-        _postCommentLikeController = new(
-            ApplicationMapper,
-            ApplicationSender);
+        _requestBuilderFactory = new();
+        _requestBuilder = _requestBuilderFactory.Create(Post, PostComment, User);
+        _request = _requestBuilder.Create();
+
+        _postCommentLikeController = new(ApplicationMapper, ApplicationSender);
+
+        ApplicationSender.SetupAddCommandRequest(_request, PostCommentLike, CancellationToken);
     }
 
     [Fact]
     public async Task AddAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
     {
-        // Arrange
-        var existingPostCommentLike = CreatePostCommentLike();
-        var request = new AddPostCommentLikeRequest(
-            existingPostCommentLike.UserId,
-            new(existingPostCommentLike.PostCommentId)
-        );
-
         // Act
-        var response = await _postCommentLikeController.AddAsync(request, CancellationToken);
+        var response = await _postCommentLikeController.AddAsync(_request, CancellationToken);
 
         // Assert
-        response
-            .Result
-            .Should()
-            .Match<OkObjectResult>(m => m.StatusCode == StatusCodes.Status200OK);
+        response.ShouldBeActionResultWithOkStatusCode();
     }
 
     [Fact]
-    public async Task AddAsync_ShouldReturnPostCommentLikeViewModel_WhenRequestIsValid()
+    public async Task AddAsync_ShouldReturnResponse_WhenRequestIsValid()
     {
-        // Arrange
-        var existingPostCommentLike = CreatePostCommentLike();
-        var request = new AddPostCommentLikeRequest(
-            existingPostCommentLike.UserId,
-            new(existingPostCommentLike.PostCommentId)
-        );
-
         // Act
-        var response = await _postCommentLikeController.AddAsync(request, CancellationToken);
+        var response = await _postCommentLikeController.AddAsync(_request, CancellationToken);
 
         // Assert
-        response.Result
-            .Should()
-            .BeOfType<OkObjectResult>()
-            .Which
-            .Value
-            .Should()
-            .Match<PostCommentLikeCommandResponse>(m => m.Id == existingPostCommentLike.Id);
+        response.ShouldSatisfy(PostCommentLike);
     }
 
     [Fact]
-    public async Task AddAsync_ShouldCallTheSender_WhenRequestIsValid()
+    public async Task AddAsync_ShouldCallTheApplicationSenderSendAsync_WhenRequestIsValid()
     {
-        // Arrange
-        var existingPostCommentLike = CreatePostCommentLike();
-        var request = new AddPostCommentLikeRequest(
-            existingPostCommentLike.UserId,
-            new(existingPostCommentLike.PostCommentId)
-        );
-
         // Act
-        await _postCommentLikeController.AddAsync(request, CancellationToken);
+        await _postCommentLikeController.AddAsync(_request, CancellationToken);
 
         // Assert
-        await ApplicationSender
-            .Received(1)
-            .SendAsync(Arg.Is<AddPostCommentLikeCommand>(m => m.CurrentUserId == existingPostCommentLike.UserId &&
-                                                     m.PostCommentId == existingPostCommentLike.PostCommentId),
-                                                     CancellationToken);
+        await ApplicationSender.ShouldReceiveOneSendAsync(_request, CancellationToken);
     }
 }
