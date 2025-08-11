@@ -1,78 +1,60 @@
-﻿using InstaConnect.Posts.Application.Features.PostLikes.Queries.GetById;
+﻿using InstaConnect.Common.Tests.Utilities.Assertions;
+using InstaConnect.PostLikes.Common.Tests.Features.PostLikes.Utilities;
+using InstaConnect.PostLikes.Common.Tests.Features.PostLikes.Utilities.Assertions;
+using InstaConnect.PostLikes.Common.Tests.Features.PostLikes.Utilities.Builders.AddApiRequest;
+using InstaConnect.PostLikes.Common.Tests.Features.PostLikes.Utilities.Builders.GetByIdApiRequest;
+using InstaConnect.PostLikes.Presentation.Features.PostLikes.Controllers.v1;
+using InstaConnect.PostLikes.Presentation.Features.PostLikes.Models.Requests;
+using InstaConnect.PostLikes.Presentation.UnitTests.Features.PostLikes.Utilities;
 
-namespace InstaConnect.Posts.Presentation.UnitTests.Features.PostLikes.Controllers.v1;
+namespace InstaConnect.PostLikes.Presentation.UnitTests.Features.PostLikes.Controllers.v1;
 
-public class GetPostLikeByIdControllerUnitTests : BasePostLikeUnitTest
+public class GetPostLikeByIdControllerUnitTests : BasePostLikePresentationUnitTest
 {
+    private readonly GetPostLikeByIdApiRequestBuilderFactory _requestBuilderFactory;
+    private readonly GetPostLikeByIdApiRequestBuilder _requestBuilder;
+    private readonly GetPostLikeByIdApiRequest _request;
+
     private readonly PostLikeController _postLikeController;
 
     public GetPostLikeByIdControllerUnitTests()
     {
-        _postLikeController = new(
-            ApplicationMapper,
-            ApplicationSender);
+        _requestBuilderFactory = new();
+        _requestBuilder = _requestBuilderFactory.Create(PostLike);
+        _request = _requestBuilder.Create();
+
+        _postLikeController = new(ApplicationMapper, ApplicationSender);
+
+        ApplicationSender.SetupGetByIdQueryRequest(_request, PostLike, User, CancellationToken);
     }
 
     [Fact]
     public async Task GetByIdAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
     {
-        // Arrange
-        var existingPostLike = CreatePostLike();
-        var request = new GetPostLikeByIdRequest(
-            existingPostLike.Id
-        );
-
         // Act
-        var response = await _postLikeController.GetByIdAsync(request, CancellationToken);
+        var response = await _postLikeController.GetByIdAsync(_request, CancellationToken);
 
         // Assert
-        response
-            .Result
-            .Should()
-            .Match<OkObjectResult>(m => m.StatusCode == StatusCodes.Status200OK);
+        response.ShouldBeActionResultWithOkStatusCode();
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldReturnMessageViewModel_WhenRequestIsValid()
+    public async Task GetByIdAsync_ShouldReturnResponse_WhenRequestIsValid()
     {
-        // Arrange
-        var existingPostLike = CreatePostLike();
-        var request = new GetPostLikeByIdRequest(
-            existingPostLike.Id
-        );
-
         // Act
-        var response = await _postLikeController.GetByIdAsync(request, CancellationToken);
+        var response = await _postLikeController.GetByIdAsync(_request, CancellationToken);
 
         // Assert
-        response.Result
-            .Should()
-            .BeOfType<OkObjectResult>()
-            .Which
-            .Value
-            .Should()
-            .Match<PostLikeQueryResponse>(m => m.Id == existingPostLike.Id &&
-                                                 m.PostId == existingPostLike.PostId &&
-                                                 m.UserId == existingPostLike.UserId &&
-                                                 m.UserName == existingPostLike.User.UserName &&
-                                                 m.UserProfileImage == existingPostLike.User.ProfileImage);
+        response.ShouldSatisfy(PostLike, User);
     }
 
     [Fact]
-    public async Task GetByIdAsync_ShouldCallTheSender_WhenRequestIsValid()
+    public async Task GetByIdAsync_ShouldCallTheApplicationSenderSendAsync_WhenRequestIsValid()
     {
-        // Arrange
-        var existingPostLike = CreatePostLike();
-        var request = new GetPostLikeByIdRequest(
-            existingPostLike.Id
-        );
-
         // Act
-        await _postLikeController.GetByIdAsync(request, CancellationToken);
+        await _postLikeController.GetByIdAsync(_request, CancellationToken);
 
         // Assert
-        await ApplicationSender
-              .Received(1)
-              .SendAsync(Arg.Is<GetPostLikeByIdQueryRequest>(m => m.Id == existingPostLike.Id), CancellationToken);
+        await ApplicationSender.ShouldReceiveOneSendAsync(_request, CancellationToken);
     }
 }
