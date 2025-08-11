@@ -265,7 +265,7 @@ public class DeletePostFunctionalTests : BasePostPresentationFunctionalTest
     }
 
     [Fact]
-    public async Task DeleteAsync_ShouldPublishEvent_WhenRequestIsValid()
+    public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestIsValid()
     {
         // Act
         await HttpClient.DeletePostAsync(_request, CancellationToken);
@@ -277,7 +277,7 @@ public class DeletePostFunctionalTests : BasePostPresentationFunctionalTest
 
     [Theory]
     [PostIdDifferentCaseData]
-    public async Task DeleteAsync_ShouldPublishEvent_WhenRequestAndIdAreValid(
+    public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestAndIdAreValid(
         IStringTransformer transformer)
     {
         // Arrange
@@ -293,7 +293,7 @@ public class DeletePostFunctionalTests : BasePostPresentationFunctionalTest
 
     [Theory]
     [UserIdDifferentCaseData]
-    public async Task DeleteAsync_ShouldPublishEvent_WhenRequestAndUserIdAreValid(
+    public async Task DeleteAsync_ShouldPublishPostDeletedEvent_WhenRequestAndUserIdAreValid(
         IStringTransformer transformer)
     {
         // Arrange

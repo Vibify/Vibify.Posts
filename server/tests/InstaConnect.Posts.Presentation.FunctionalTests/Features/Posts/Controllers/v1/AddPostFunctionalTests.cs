@@ -268,7 +268,7 @@ public class AddPostFunctionalTests : BasePostPresentationFunctionalTest
     }
 
     [Fact]
-    public async Task AddAsync_ShouldPublishEvent_WhenRequestIsValid()
+    public async Task AddAsync_ShouldPublishPostAddedEvent_WhenRequestIsValid()
     {
         // Act
         var response = await HttpClient.AddPostAsync(_request, CancellationToken);
@@ -281,7 +281,7 @@ public class AddPostFunctionalTests : BasePostPresentationFunctionalTest
 
     [Theory]
     [UserIdDifferentCaseData]
-    public async Task AddAsync_ShouldPublishEvent_WhenRequestAndUserIdAreValid(
+    public async Task AddAsync_ShouldPublishPostAddedEvent_WhenRequestAndUserIdAreValid(
         IStringTransformer transformer)
     {
         // Arrange

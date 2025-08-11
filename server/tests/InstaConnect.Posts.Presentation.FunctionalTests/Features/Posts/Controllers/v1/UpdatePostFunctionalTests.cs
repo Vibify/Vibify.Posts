@@ -379,7 +379,7 @@ public class UpdatePostFunctionalTests : BasePostPresentationFunctionalTest
     }
 
     [Fact]
-    public async Task UpdateAsync_ShouldPublishEvent_WhenRequestIsValid()
+    public async Task UpdateAsync_ShouldPublishPostUpdatedEvent_WhenRequestIsValid()
     {
         // Act
         await HttpClient.UpdatePostAsync(_request, CancellationToken);
@@ -392,7 +392,7 @@ public class UpdatePostFunctionalTests : BasePostPresentationFunctionalTest
 
     [Theory]
     [PostIdDifferentCaseData]
-    public async Task UpdateAsync_ShouldPublishEvent_WhenRequestAndIdAreValid(
+    public async Task UpdateAsync_ShouldPublishPostUpdatedEvent_WhenRequestAndIdAreValid(
         IStringTransformer transformer)
     {
         // Arrange
@@ -409,7 +409,7 @@ public class UpdatePostFunctionalTests : BasePostPresentationFunctionalTest
 
     [Theory]
     [UserIdDifferentCaseData]
-    public async Task UpdateAsync_ShouldPublishEvent_WhenRequestAndUserIdAreValid(
+    public async Task UpdateAsync_ShouldPublishPostUpdatedEvent_WhenRequestAndUserIdAreValid(
         IStringTransformer transformer)
     {
         // Arrange

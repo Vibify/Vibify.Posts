@@ -1,0 +1,381 @@
+﻿using InstaConnect.Common.Models.Enums;
+using InstaConnect.Common.Tests.Utilities.Assertions;
+using InstaConnect.Common.Tests.Utilities.DataAttributes.Enums;
+using InstaConnect.Common.Tests.Utilities.DataAttributes.Enums.Base;
+using InstaConnect.Common.Tests.Utilities.DataAttributes.Ints.Base;
+using InstaConnect.Common.Tests.Utilities.DataAttributes.Strings.Base;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.Assertions;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.Builders.AddApiRequest;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.Builders.GetAllApiRequest;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.DataAttributes.Id;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.DataAttributes.Page;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.DataAttributes.PageSize;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.DataAttributes.SortProperty;
+using InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities.DataAttributes.Title;
+using InstaConnect.PostComments.Common.Tests.Features.Users.Utilities.DataAttributes.Id;
+using InstaConnect.PostComments.Common.Tests.Features.Users.Utilities.DataAttributes.Name;
+using InstaConnect.PostComments.Common.Tests.Features.Utilities;
+using InstaConnect.PostComments.Domain.Features.PostComments.Models.Requests;
+
+namespace InstaConnect.PostComments.Presentation.FunctionalTests.Features.PostComments.Controllers.v1;
+
+public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationFunctionalTest
+{
+    private readonly GetAllPostCommentsApiRequestBuilderFactory _requestBuilderFactory;
+    private readonly GetAllPostCommentsApiRequestBuilder _requestBuilder;
+    private readonly GetAllPostCommentsApiRequest _request;
+
+    public GetAllPostCommentsFunctionalTests(PostCommentsWebApplicationFactory webApplicationFactory)
+        : base(webApplicationFactory)
+    {
+        _requestBuilderFactory = new();
+        _requestBuilder = _requestBuilderFactory.Create(PostComment, User);
+        _request = _requestBuilder.Create();
+    }
+
+    protected override async Task OnInitializeAsync()
+    {
+        await ServiceScope.AddUserAsync(User, CancellationToken);
+        await ServiceScope.AddPostCommentAsync(PostComment, CancellationToken);
+    }
+
+    [Theory]
+    [UserIdTooLongData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenUserIdIsInvalid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserId(_request.Filter.UserId, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [UserIdTooLongWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenUserIdIsInvalid(
+        IStringTransformer transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserId(_request.Filter.UserId, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Theory]
+    [UserNameTooLongData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenUserNameIsInvalid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserName(_request.Filter.UserName, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [UserNameTooLongWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenUserNameIsInvalid(
+        IStringTransformer transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserName(_request.Filter.UserName, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Theory]
+    [PostCommentTitleTooLongData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenTitleIsInvalid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithTitle(_request.Filter.Title, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [PostCommentTitleTooLongWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenTitleIsInvalid(
+        IStringTransformer transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithTitle(_request.Filter.Title, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Theory]
+    [PostCommentPageEmptyData]
+    [PostCommentPageTooSmallData]
+    [PostCommentPageTooLargeData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenPageIsInvalid(
+        IIntTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithPage(_request.Pagination.Page, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [PostCommentPageEmptyWithMessageData]
+    [PostCommentPageTooSmallWithMessageData]
+    [PostCommentPageTooLargeWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenPageIsInvalid(
+        IIntTransformer transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithPage(_request.Pagination.Page, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Theory]
+    [SortOrderEmptyData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenSortOrderIsInvalid(
+        IEnumTransformer<SortOrder> transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithSortOrder(_request.Sorting.Order, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [SortOrderEmptyWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenSortOrderIsInvalid(
+        IEnumTransformer<SortOrder> transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithSortOrder(_request.Sorting.Order, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Theory]
+    [PostCommentSortPropertyEmptyData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenSortPropertyIsInvalid(
+        IEnumTransformer<PostCommentSortProperty> transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithSortProperty(_request.Sorting.Property, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [PostCommentSortPropertyEmptyWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenSortPropertyIsInvalid(
+        IEnumTransformer<PostCommentSortProperty> transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithSortProperty(_request.Sorting.Property, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Theory]
+    [PostCommentPageSizeEmptyData]
+    [PostCommentPageSizeTooSmallData]
+    [PostCommentPageSizeTooLargeData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenPageSizeIsInvalid(
+        IIntTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithPageSize(_request.Pagination.Page, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [PostCommentPageSizeEmptyWithMessageData]
+    [PostCommentPageSizeTooSmallWithMessageData]
+    [PostCommentPageSizeTooLargeWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenPageSizeIsInvalid(
+        IIntTransformer transformer, string errorMessage)
+    {
+        // Arrange
+        var request = _requestBuilder.WithPageSize(_request.Pagination.Page, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyBadRequest(errorMessage);
+    }
+
+    [Fact]
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
+    {
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(_request, CancellationToken);
+
+        // Assert
+        response.ShouldBeOk();
+    }
+
+    [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    [UserIdDifferentCaseData]
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestAndUserIdAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserId(_request.Filter.UserId, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeOk();
+    }
+
+    [Theory]
+    [UserNameNullData]
+    [UserNameEmptyData]
+    [UserNameDifferentCaseData]
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestAndUserNameAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserName(_request.Filter.UserName, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeOk();
+    }
+
+    [Theory]
+    [PostCommentTitleNullData]
+    [PostCommentTitleEmptyData]
+    [PostCommentTitleDifferentCaseData]
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestAndTitleAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithTitle(_request.Filter.Title, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeOk();
+    }
+
+    [Fact]
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
+    {
+        // Act
+        var response = await HttpClient.GetAllPostCommentsAsync(_request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(PostComment, User, _request);
+    }
+
+    [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    [UserIdDifferentCaseData]
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestAndUserIdAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserId(_request.Filter.UserId, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(PostComment, User, _request);
+    }
+
+    [Theory]
+    [UserNameNullData]
+    [UserNameEmptyData]
+    [UserNameDifferentCaseData]
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestAndUserNameAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithUserName(_request.Filter.UserName, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(PostComment, User, _request);
+    }
+
+    [Theory]
+    [PostCommentTitleNullData]
+    [PostCommentTitleEmptyData]
+    [PostCommentTitleDifferentCaseData]
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestAndTitleAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithTitle(_request.Filter.Title, transformer).Create();
+
+        // Act
+        var response = await HttpClient.GetAllPostCommentsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(PostComment, User, _request);
+    }
+}
