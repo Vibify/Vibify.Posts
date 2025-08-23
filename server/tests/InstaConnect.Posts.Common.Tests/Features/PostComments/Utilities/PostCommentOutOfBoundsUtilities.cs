@@ -3,9 +3,8 @@ using InstaConnect.PostComments.Common.Features.PostComments.Utilities;
 
 namespace InstaConnect.PostComments.Common.Tests.Features.PostComments.Utilities;
 
-public static class PostCommentTestValueUtilities
+public static class PostCommentOutOfBoundsUtilities
 {
-    public static readonly int IdAverage = IntOperations.Average(PostCommentConfigurations.IdMaxLength, PostCommentConfigurations.IdMinLength);
     public static readonly int IdTooShort = IntOperations.Decrement(PostCommentConfigurations.IdMinLength);
     public static readonly int IdTooLong = IntOperations.Increment(PostCommentConfigurations.IdMaxLength);
 

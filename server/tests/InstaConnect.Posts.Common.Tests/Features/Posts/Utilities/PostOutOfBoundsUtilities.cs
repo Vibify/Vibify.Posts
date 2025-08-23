@@ -2,9 +2,8 @@
 
 namespace InstaConnect.Posts.Common.Tests.Features.Posts.Utilities;
 
-public static class PostTestValueUtilities
+public static class PostOutOfBoundsUtilities
 {
-    public static readonly int IdAverage = IntOperations.Average(PostConfigurations.IdMaxLength, PostConfigurations.IdMinLength);
     public static readonly int IdTooShort = IntOperations.Decrement(PostConfigurations.IdMinLength);
     public static readonly int IdTooLong = IntOperations.Increment(PostConfigurations.IdMaxLength);
 

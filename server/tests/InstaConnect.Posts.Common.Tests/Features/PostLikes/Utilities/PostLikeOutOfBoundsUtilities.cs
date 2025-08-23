@@ -3,9 +3,8 @@ using InstaConnect.PostLikes.Common.Features.PostLikes.Utilities;
 
 namespace InstaConnect.PostLikes.Common.Tests.Features.PostLikes.Utilities;
 
-public static class PostLikeTestValueUtilities
+public static class PostLikeOutOfBoundsUtilities
 {
-    public static readonly int IdAverage = IntOperations.Average(PostLikeConfigurations.IdMaxLength, PostLikeConfigurations.IdMinLength);
     public static readonly int IdTooShort = IntOperations.Decrement(PostLikeConfigurations.IdMinLength);
     public static readonly int IdTooLong = IntOperations.Increment(PostLikeConfigurations.IdMaxLength);
 
