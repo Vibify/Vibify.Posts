@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.PostCommentLikes.Infrastructure.Features.PostCommentLikes.Models;
 
-public record GetPostCommentLikeByIdQuerySpecification(
+public record GetPostCommentLikeByIdSpecification(
     string Sql,
     GetPostCommentLikeByIdQueryParameters Parameters);
