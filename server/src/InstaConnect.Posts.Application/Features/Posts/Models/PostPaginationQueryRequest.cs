@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.Posts.Application.Features.Posts.Models;
 
-public record PostQueryPagination(
+public record PostPaginationQueryRequest(
     int Page,
     int PageSize);

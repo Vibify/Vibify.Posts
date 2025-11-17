@@ -1,5 +1,5 @@
 ﻿namespace InstaConnect.Posts.Application.Features.PostCommentLikes.Models;
 
-public record PostCommentLikeQueryPagination(
+public record PostCommentLikePaginationQueryRequest(
     int Page,
     int PageSize);

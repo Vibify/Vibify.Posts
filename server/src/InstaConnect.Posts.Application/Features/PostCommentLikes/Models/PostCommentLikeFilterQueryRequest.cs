@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Posts.Application.Features.PostCommentLikes.Models;
 
-public record PostCommentLikeQueryFilter(
+public record PostCommentLikeFilterQueryRequest(
     PostCommentIdPayload Id,
     NamePayload UserName);

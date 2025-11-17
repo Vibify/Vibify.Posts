@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Posts.Application.Features.PostCommentLikes.Models;
 
-public record PostCommentLikeQuerySorting(
+public record PostCommentLikeSortingQueryRequest(
     CommonSortOrder Order,
     PostCommentLikeSortProperty Property);

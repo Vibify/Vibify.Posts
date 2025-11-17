@@ -2,6 +2,6 @@
 
 namespace InstaConnect.Posts.Application.Features.Posts.Models;
 
-public record PostQuerySorting(
+public record PostSortingQueryRequest(
     CommonSortOrder Order,
     PostSortProperty Property);
