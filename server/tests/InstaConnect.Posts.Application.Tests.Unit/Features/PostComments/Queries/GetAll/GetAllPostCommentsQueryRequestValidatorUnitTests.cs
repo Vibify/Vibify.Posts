@@ -1,5 +1,6 @@
 ﻿using InstaConnect.Common.Domain.Models;
 using InstaConnect.Posts.Domain.Features.PostComments.Models.Requests;
+using InstaConnect.Posts.Tests.Features.PostComments.DataAttributes.SortTerm;
 
 namespace InstaConnect.Posts.Application.Tests.Unit.Features.PostComments.Queries.GetAll;
 
@@ -54,6 +55,21 @@ public class GetAllPostCommentsQueryRequestValidatorUnitTests : BasePostCommentA
     }
 
     [Theory]
+    [UserIdTooLongWithMessageData]
+    public void TestValidate_ShouldHaveAnError_WhenCurrentUserIdIsInvalid(
+        IStringTransformer transformer, IStringMessageTransformer messageTransformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var result = _requestValidator.TestValidate(request);
+
+        // Assert
+        result.ShouldHaveValidationErrorForCurrentUserId(messageTransformer, request);
+    }
+
+    [Theory]
     [PostCommentsSortOrderEmptyWithMessageData]
     public void TestValidate_ShouldHaveAnError_WhenSortOrderIsInvalid(
         IEnumTransformer<CommonSortOrder> transformer, IEnumMessageTransformer<CommonSortOrder> messageTransformer)
@@ -70,7 +86,7 @@ public class GetAllPostCommentsQueryRequestValidatorUnitTests : BasePostCommentA
 
     [Theory]
     [PostCommentsSortTermEmptyWithMessageData]
-    public void TestValidate_ShouldHaveAnError_WhenSortPropertyIsInvalid(
+    public void TestValidate_ShouldHaveAnError_WhenSortTermIsInvalid(
         IEnumTransformer<PostCommentsSortTerm> transformer, IEnumMessageTransformer<PostCommentsSortTerm> messageTransformer)
     {
         // Arrange
@@ -80,7 +96,7 @@ public class GetAllPostCommentsQueryRequestValidatorUnitTests : BasePostCommentA
         var result = _requestValidator.TestValidate(request);
 
         // Assert
-        result.ShouldHaveValidationErrorForSortProperty(messageTransformer, request);
+        result.ShouldHaveValidationErrorForSortTerm(messageTransformer, request);
     }
 
     [Theory]
@@ -123,6 +139,22 @@ public class GetAllPostCommentsQueryRequestValidatorUnitTests : BasePostCommentA
     {
         // Arrange
         var request = _requestBuilder.WithUserName(transformer).Build();
+
+        // Act
+        var result = _requestValidator.TestValidate(request);
+
+        // Assert
+        result.ShouldNotHaveAnyValidationErrorProperties();
+    }
+
+    [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    public void TestValidate_ShouldNotHaveAnyValidationsErrors_WhenCurrentUserIdIsValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
 
         // Act
         var result = _requestValidator.TestValidate(request);
