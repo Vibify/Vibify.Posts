@@ -6,7 +6,7 @@ public class GetAllPostCommentLikesControllerUnitTests : BasePostCommentLikePres
     private readonly GetAllPostCommentLikesApiRequestBuilder _requestBuilder;
     private readonly GetAllPostCommentLikesApiRequest _request;
 
-    private readonly PostCommentLikeController _postCommentLikeController;
+    private readonly PostCommentLikeController _controller;
 
     public GetAllPostCommentLikesControllerUnitTests()
     {
@@ -14,16 +14,16 @@ public class GetAllPostCommentLikesControllerUnitTests : BasePostCommentLikePres
         _requestBuilder = _requestBuilderFactory.Create(PostCommentLike);
         _request = _requestBuilder.Build();
 
-        _postCommentLikeController = new(Mapper, Sender);
+        _controller = new(Mapper, Sender);
 
-        Sender.SetupGetAllQueryRequest(_request, PostCommentLikes, CancellationToken);
+        Sender.SetupGetAllQueryRequest(_request, PostComment, PostCommentLikes, CancellationToken);
     }
 
     [Fact]
     public async Task GetAllAsync_ShouldReturnOkStatusCode_WhenRequestIsValid()
     {
         // Act
-        var response = await _postCommentLikeController.GetAllAsync(_request, CancellationToken);
+        var response = await _controller.GetAllAsync(_request, CancellationToken);
 
         // Assert
         response.ShouldBeActionResultWithOkStatusCode();
@@ -33,17 +33,17 @@ public class GetAllPostCommentLikesControllerUnitTests : BasePostCommentLikePres
     public async Task GetAllAsync_ShouldReturnResponse_WhenRequestIsValid()
     {
         // Act
-        var response = await _postCommentLikeController.GetAllAsync(_request, CancellationToken);
+        var response = await _controller.GetAllAsync(_request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(PostCommentLikes, _request);
+        response.ShouldSatisfy(PostComment, PostCommentLikes, _request);
     }
 
     [Fact]
     public async Task GetAllAsync_ShouldCallTheApplicationSenderSendAsync_WhenRequestIsValid()
     {
         // Act
-        await _postCommentLikeController.GetAllAsync(_request, CancellationToken);
+        await _controller.GetAllAsync(_request, CancellationToken);
 
         // Assert
         await Sender.ShouldReceiveOneSendAsync(_request, CancellationToken);
