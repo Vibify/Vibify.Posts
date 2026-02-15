@@ -1,6 +1,7 @@
 ﻿using InstaConnect.Common.Domain.Models;
 using InstaConnect.Common.Tests.DataAttributes.Enums.Sort;
 using InstaConnect.Posts.Domain.Features.Posts.Models.Requests;
+using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.SortTerm;
 
 namespace InstaConnect.Posts.Application.Tests.Integration.Features.Posts.Queries;
 
@@ -20,7 +21,6 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
 
     protected override async Task OnInitializeAsync()
     {
-        await ServiceScope.AddUserAsync(User, CancellationToken);
         await ServiceScope.AddUserRangeAsync(Users, CancellationToken);
         await ServiceScope.AddPostRangeAsync(Posts, CancellationToken);
         await ServiceScope.AddPostLikeRangeAsync(PostLikes, CancellationToken);
@@ -53,6 +53,19 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
     }
 
     [Theory]
+    [UserIdTooLongWithMessageData]
+    public async Task SendAsync_ShouldThrowValidationException_WhenCurrentUserIdIsInvalid(
+        IStringTransformer transformer, IStringMessageTransformer messageTransformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Assert
+        await Sender.ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
+            messageTransformer, request, CancellationToken);
+    }
+
+    [Theory]
     [PostsSortOrderEmptyWithMessageData]
     public async Task SendAsync_ShouldThrowValidationException_WhenSortOrderIsInvalid(
         IEnumTransformer<CommonSortOrder> transformer, IEnumMessageTransformer<CommonSortOrder> messageTransformer)
@@ -74,7 +87,7 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
         var request = _requestBuilder.WithSortTerm(transformer).Build();
 
         // Assert
-        await Sender.ShouldThrowInvalidValidationExceptionForSortPropertyAsync(
+        await Sender.ShouldThrowInvalidValidationExceptionForSortTermAsync(
             messageTransformer, request, CancellationToken);
     }
 
@@ -130,7 +143,7 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request);
+        response.ShouldSatisfy(Posts, request);
     }
 
     [Theory]
@@ -147,7 +160,24 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request);
+        response.ShouldSatisfy(Posts, request);
+    }
+
+    [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    [UserIdDifferentCaseData]
+    public async Task SendAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var response = await Sender.SendAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(Posts, request);
     }
 
     [Theory]
@@ -163,7 +193,7 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request, termTransformer);
+        response.ShouldSatisfy(Posts, request, termTransformer);
     }
 
     [Theory]
@@ -180,6 +210,6 @@ public class GetAllPostsQueryHandlerIntegrationTests : BasePostApplicationQueryI
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request, termTransformer);
+        response.ShouldSatisfy(Posts, request, termTransformer);
     }
 }

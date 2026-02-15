@@ -20,10 +20,9 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
 
     protected override async Task OnInitializeAsync()
     {
-        await ServiceScope.AddUserAsync(User, CancellationToken);
         await ServiceScope.AddUserRangeAsync(Users, CancellationToken);
-        await ServiceScope.AddPostAsync(Post, CancellationToken);
-        await ServiceScope.AddPostLikeAsync(PostLike, CancellationToken);
+        await ServiceScope.AddPostRangeAsync(Posts, CancellationToken);
+        await ServiceScope.AddPostLikeRangeAsync(PostLikes, CancellationToken);
         await ServiceScope.AddPostCommentRangeAsync(PostComments, CancellationToken);
         await ServiceScope.AddPostCommentLikeRangeAsync(PostCommentLikes, CancellationToken);
     }
@@ -39,9 +38,6 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         // Arrange
         var request = _requestBuilder.WithId(transformer).Build();
 
-        // Act
-
-
         // Assert
         await Sender.ShouldThrowInvalidValidationExceptionForIdAsync(messageTransformer, request, CancellationToken);
     }
@@ -56,6 +52,19 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
 
         // Assert
         await Sender.ShouldThrowInvalidValidationExceptionForUserNameAsync(
+            messageTransformer, request, CancellationToken);
+    }
+
+    [Theory]
+    [UserIdTooLongWithMessageData]
+    public async Task SendAsync_ShouldThrowValidationException_WhenCurrentUserIdIsInvalid(
+        IStringTransformer transformer, IStringMessageTransformer messageTransformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Assert
+        await Sender.ShouldThrowInvalidValidationExceptionForCurrentUserIdAsync(
             messageTransformer, request, CancellationToken);
     }
 
@@ -81,7 +90,7 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         var request = _requestBuilder.WithSortProperty(transformer).Build();
 
         // Assert
-        await Sender.ShouldThrowInvalidValidationExceptionForSortPropertyAsync(
+        await Sender.ShouldThrowInvalidValidationExceptionForSortTermAsync(
             messageTransformer, request, CancellationToken);
     }
 
@@ -130,7 +139,7 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         var response = await Sender.SendAsync(_request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(PostComments, _request);
+        response.ShouldSatisfy(Post, PostComments, _request);
     }
 
     [Theory]
@@ -145,7 +154,7 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(PostComments, _request);
+        response.ShouldSatisfy(Post, PostComments, request);
     }
 
     [Theory]
@@ -162,7 +171,7 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(PostComments, _request);
+        response.ShouldSatisfy(Post, PostComments, request);
     }
 
     [Theory]
@@ -178,7 +187,7 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(PostComments, _request, termTransformer);
+        response.ShouldSatisfy(Post, PostComments, request, termTransformer);
     }
 
     [Theory]
@@ -194,6 +203,23 @@ public class GetAllPostCommentsQueryHandlerIntegrationTests : BasePostCommentApp
         var response = await Sender.SendAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(PostComments, _request, termTransformer);
+        response.ShouldSatisfy(Post, PostComments, request, termTransformer);
+    }
+
+    [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    [UserIdDifferentCaseData]
+    public async Task SendAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var response = await Sender.SendAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(Post, PostComments, request);
     }
 }
