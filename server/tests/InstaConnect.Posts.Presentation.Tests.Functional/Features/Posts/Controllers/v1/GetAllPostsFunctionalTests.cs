@@ -1,6 +1,7 @@
 ﻿using InstaConnect.Common.Domain.Models;
 using InstaConnect.Common.Tests.DataAttributes.Enums.Sort;
 using InstaConnect.Posts.Domain.Features.Posts.Models.Requests;
+using InstaConnect.Posts.Tests.Features.Posts.DataAttributes.SortTerm;
 
 namespace InstaConnect.Posts.Presentation.Tests.Functional.Features.Posts.Controllers.v1;
 
@@ -20,9 +21,9 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 
     protected override async Task OnInitializeAsync()
     {
-        await ServiceScope.AddUserAsync(User, CancellationToken);
         await ServiceScope.AddUserRangeAsync(Users, CancellationToken);
         await ServiceScope.AddPostRangeAsync(Posts, CancellationToken);
+        await ServiceScope.AddPostLikeRangeAsync(PostLikes, CancellationToken);
     }
 
     [Theory]
@@ -53,6 +54,36 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
 
         // Assert
         response.ShouldSatisfyInvalidValidationForUserName(messageTransformer, request);
+    }
+
+    [Theory]
+    [UserIdTooLongData]
+    public async Task GetAllAsync_ShouldHaveBadRequestStatusCode_WhenCurrentUserIdIsInvalid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var response = await HttpClient.GetAllPostsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeBadRequest();
+    }
+
+    [Theory]
+    [UserIdTooLongWithMessageData]
+    public async Task GetAllAsync_ShouldHaveBadRequestProblemDetails_WhenCurrentUserIdIsInvalid(
+        IStringTransformer transformer, IStringMessageTransformer messageTransformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var response = await HttpClient.GetAllPostsProblemDetailsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfyInvalidValidationForCurrentUserId(messageTransformer, request);
     }
 
     [Theory]
@@ -237,6 +268,23 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
     }
 
     [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    [UserIdDifferentCaseData]
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestAndCurrentUserIdAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var response = await HttpClient.GetAllPostsStatusCodeAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldBeOk();
+    }
+
+    [Theory]
     [PostTitleNullData]
     [PostTitleEmptyData]
     [PostTitleDifferentCaseData]
@@ -256,7 +304,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
     [Theory]
     [PostsSortOrderAscendingData]
     [PostsSortOrderDescendingData]
-    public async Task SendAsync_ShouldHaveOkStatusCode_WhenRequestAndSortOrderAreValid(
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestAndSortOrderAreValid(
         IEnumTransformer<CommonSortOrder> transformer)
     {
         // Arrange
@@ -273,7 +321,7 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
     [PostsSortTermCreatedAtData]
     [PostsSortTermTitleData]
     [PostsSortTermUserNameData]
-    public async Task SendAsync_ShouldHaveOkStatusCode_WhenRequestAndSortPropertyAreValid(
+    public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestAndSortPropertyAreValid(
         IEnumTransformer<PostsSortTerm> transformer)
     {
         // Arrange
@@ -310,7 +358,24 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
         var response = await HttpClient.GetAllPostsAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request);
+        response.ShouldSatisfy(Posts, request);
+    }
+
+    [Theory]
+    [UserIdNullData]
+    [UserIdEmptyData]
+    [UserIdDifferentCaseData]
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestAndCurrentUserIdAreValid(
+        IStringTransformer transformer)
+    {
+        // Arrange
+        var request = _requestBuilder.WithCurrentUserId(transformer).Build();
+
+        // Act
+        var response = await HttpClient.GetAllPostsAsync(request, CancellationToken);
+
+        // Assert
+        response.ShouldSatisfy(Posts, request);
     }
 
     [Theory]
@@ -327,13 +392,13 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
         var response = await HttpClient.GetAllPostsAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request);
+        response.ShouldSatisfy(Posts, request);
     }
 
     [Theory]
     [PostsSortOrderWithAscendingTermData]
     [PostsSortOrderWithDescendingTermData]
-    public async Task SendAsync_ShouldReturnResponse_WhenRequestAndSortOrderAreValid(
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestAndSortOrderAreValid(
         IEnumTransformer<CommonSortOrder> transformer, ISortEnumTermTransformer<Post> termTransformer)
     {
         // Arrange
@@ -343,14 +408,14 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
         var response = await HttpClient.GetAllPostsAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request, termTransformer);
+        response.ShouldSatisfy(Posts, request, termTransformer);
     }
 
     [Theory]
     [PostsSortTermWithCreatedAtTermData]
     [PostsSortTermWithTitleTermData]
     [PostsSortTermWithUserNameTermData]
-    public async Task SendAsync_ShouldReturnResponse_WhenRequestAndSortPropertyAreValid(
+    public async Task GetAllAsync_ShouldReturnResponse_WhenRequestAndSortPropertyAreValid(
         IEnumTransformer<PostsSortTerm> transformer, ISortEnumTermTransformer<Post> termTransformer)
     {
         // Arrange
@@ -360,6 +425,6 @@ public class GetAllPostsFunctionalTests : BasePostPresentationQueryFunctionalTes
         var response = await HttpClient.GetAllPostsAsync(request, CancellationToken);
 
         // Assert
-        response.ShouldSatisfy(Posts, _request, termTransformer);
+        response.ShouldSatisfy(Posts, request, termTransformer);
     }
 }
