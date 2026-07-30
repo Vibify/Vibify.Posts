@@ -4,17 +4,17 @@ using System.Net.Http.Json;
 using InstaConnect.Common.Infrastructure.Features.AccessTokens.Abstractions;
 using InstaConnect.Common.Presentation.Features.ExceptionHandling.Models;
 using InstaConnect.Common.Presentation.Tests.Features.Extensions;
-using InstaConnect.Posts.Presentation.Features.PostComments.Utilities;
-using InstaConnect.Posts.Presentation.Tests.Features.PostComments.Abstractions;
+using InstaConnect.Posts.Presentation.Features.PostLikes.Utilities;
+using InstaConnect.Posts.Presentation.Tests.Features.PostLikes.Abstractions;
 
-namespace InstaConnect.Posts.Presentation.Tests.Features.PostComments.Utilities;
+namespace InstaConnect.Posts.Presentation.Tests.Features.PostLikes.Utilities;
 
-internal class PostCommentClient : IPostCommentClient
+internal class PostLikeApiClient : IPostLikeApiClient
 {
 	private readonly HttpClient _httpClient;
 	private readonly IBaseAccessTokenGenerator _baseAccessTokenGenerator;
 
-	public PostCommentClient(
+	public PostLikeApiClient(
 		HttpClient httpClient,
 		IBaseAccessTokenGenerator baseAccessTokenGenerator)
 	{
@@ -23,10 +23,10 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	private async Task<HttpResponseMessage> GetAllResponseMessageAsync(
-		GetAllPostCommentsApiRequest request,
+		GetAllPostLikesApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
 			.WithAuthorization(request.CurrentUserId, _baseAccessTokenGenerator)
@@ -34,7 +34,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllProblemDetailsAsync(
-		GetAllPostCommentsApiRequest request,
+		GetAllPostLikesApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
@@ -42,17 +42,17 @@ internal class PostCommentClient : IPostCommentClient
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
 
-	public async Task<GetAllPostCommentsApiResponse> GetAllAsync(
-		GetAllPostCommentsApiRequest request,
+	public async Task<GetAllPostLikesApiResponse> GetAllAsync(
+		GetAllPostLikesApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllPostCommentsApiResponse>(cancellationToken);
+		return await response.GetFromJsonAsync<GetAllPostLikesApiResponse>(cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllStatusCodeAsync(
-		GetAllPostCommentsApiRequest request,
+		GetAllPostLikesApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetAllResponseMessageAsync(request, cancellationToken);
@@ -61,10 +61,10 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	private async Task<HttpResponseMessage> GetAllForUserResponseMessageAsync(
-		GetAllPostCommentsForUserApiRequest request,
+		GetAllPostLikesForUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
 			.WithAuthorization(request.CurrentUserId, _baseAccessTokenGenerator)
@@ -72,7 +72,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<ApplicationProblemDetails> GetAllForUserProblemDetailsAsync(
-		GetAllPostCommentsForUserApiRequest request,
+		GetAllPostLikesForUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, cancellationToken);
@@ -80,17 +80,17 @@ internal class PostCommentClient : IPostCommentClient
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
 
-	public async Task<GetAllPostCommentsForUserApiResponse> GetAllForUserAsync(
-		GetAllPostCommentsForUserApiRequest request,
+	public async Task<GetAllPostLikesForUserApiResponse> GetAllForUserAsync(
+		GetAllPostLikesForUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetAllPostCommentsForUserApiResponse>(cancellationToken);
+		return await response.GetFromJsonAsync<GetAllPostLikesForUserApiResponse>(cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetAllForUserStatusCodeAsync(
-		GetAllPostCommentsForUserApiRequest request,
+		GetAllPostLikesForUserApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetAllForUserResponseMessageAsync(request, cancellationToken);
@@ -99,10 +99,10 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	private async Task<HttpResponseMessage> GetByIdResponseMessageAsync(
-		GetPostCommentByIdApiRequest request,
+		GetPostLikeByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
 			.WithAuthorization(request.CurrentUserId, _baseAccessTokenGenerator)
@@ -110,7 +110,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<ApplicationProblemDetails> GetByIdProblemDetailsAsync(
-		GetPostCommentByIdApiRequest request,
+		GetPostLikeByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
@@ -118,17 +118,17 @@ internal class PostCommentClient : IPostCommentClient
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
 
-	public async Task<GetPostCommentByIdApiResponse> GetByIdAsync(
-		GetPostCommentByIdApiRequest request,
+	public async Task<GetPostLikeByIdApiResponse> GetByIdAsync(
+		GetPostLikeByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<GetPostCommentByIdApiResponse>(cancellationToken);
+		return await response.GetFromJsonAsync<GetPostLikeByIdApiResponse>(cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> GetByIdStatusCodeAsync(
-		GetPostCommentByIdApiRequest request,
+		GetPostLikeByIdApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await GetByIdResponseMessageAsync(request, cancellationToken);
@@ -137,28 +137,28 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	private async Task<HttpResponseMessage> AddUnauthorizedResponseMessageAsync(
-		AddPostCommentApiRequest request,
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
-			.PostAsJsonAsync(route, request.Body, cancellationToken);
+			.PostAsync(route, null, cancellationToken);
 	}
 
 	private async Task<HttpResponseMessage> AddResponseMessageAsync(
-		AddPostCommentApiRequest request,
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
 			.WithAuthorization(request.UserId, _baseAccessTokenGenerator)
-			.PostAsJsonAsync(route, request.Body, cancellationToken);
+			.PostAsync(route, null, cancellationToken);
 	}
 
 	public async Task<ApplicationProblemDetails> AddUnauthorizedProblemDetailsAsync(
-		AddPostCommentApiRequest request,
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await AddUnauthorizedResponseMessageAsync(request, cancellationToken);
@@ -167,7 +167,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<ApplicationProblemDetails> AddProblemDetailsAsync(
-		AddPostCommentApiRequest request,
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
@@ -175,17 +175,17 @@ internal class PostCommentClient : IPostCommentClient
 		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
 	}
 
-	public async Task<AddPostCommentApiResponse> AddAsync(
-		AddPostCommentApiRequest request,
+	public async Task<AddPostLikeApiResponse> AddAsync(
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
 
-		return await response.GetFromJsonAsync<AddPostCommentApiResponse>(cancellationToken);
+		return await response.GetFromJsonAsync<AddPostLikeApiResponse>(cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> AddUnauthorizedStatusCodeAsync(
-		AddPostCommentApiRequest request,
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await AddUnauthorizedResponseMessageAsync(request, cancellationToken);
@@ -194,7 +194,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<HttpStatusCode> AddStatusCodeAsync(
-		AddPostCommentApiRequest request,
+		AddPostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await AddResponseMessageAsync(request, cancellationToken);
@@ -202,87 +202,21 @@ internal class PostCommentClient : IPostCommentClient
 		return response.GetStatusCode();
 	}
 
-	private async Task<HttpResponseMessage> UpdateUnauthorizedResponseMessageAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var route = PostCommentRouteFactory.GetRoute(request);
-
-		return await _httpClient
-			.PutAsJsonAsync(route, request.Body, cancellationToken);
-	}
-
-	private async Task<HttpResponseMessage> UpdateResponseMessageAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var route = PostCommentRouteFactory.GetRoute(request);
-
-		return await _httpClient
-			.WithAuthorization(request.UserId, _baseAccessTokenGenerator)
-			.PutAsJsonAsync(route, request.Body, cancellationToken);
-	}
-
-	public async Task<ApplicationProblemDetails> UpdateUnauthorizedProblemDetailsAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var response = await UpdateUnauthorizedResponseMessageAsync(request, cancellationToken);
-
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
-	}
-
-	public async Task<ApplicationProblemDetails> UpdateProblemDetailsAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var response = await UpdateResponseMessageAsync(request, cancellationToken);
-
-		return await response.GetProblemDetailsFromJsonAsync(cancellationToken);
-	}
-
-	public async Task<UpdatePostCommentApiResponse> UpdateAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var response = await UpdateResponseMessageAsync(request, cancellationToken);
-
-		return await response.GetFromJsonAsync<UpdatePostCommentApiResponse>(cancellationToken);
-	}
-
-	public async Task<HttpStatusCode> UpdateUnauthorizedStatusCodeAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var response = await UpdateUnauthorizedResponseMessageAsync(request, cancellationToken);
-
-		return response.GetStatusCode();
-	}
-
-	public async Task<HttpStatusCode> UpdateStatusCodeAsync(
-		UpdatePostCommentApiRequest request,
-		CancellationToken cancellationToken)
-	{
-		var response = await UpdateResponseMessageAsync(request, cancellationToken);
-
-		return response.GetStatusCode();
-	}
-
 	private async Task<HttpResponseMessage> DeleteUnauthorizedResponseMessageAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
 			.DeleteAsync(route, cancellationToken);
 	}
 
 	private async Task<HttpResponseMessage> DeleteResponseMessageAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
-		var route = PostCommentRouteFactory.GetRoute(request);
+		var route = PostLikeRouteFactory.GetRoute(request);
 
 		return await _httpClient
 			.WithAuthorization(request.UserId, _baseAccessTokenGenerator)
@@ -290,7 +224,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteUnauthorizedProblemDetailsAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await DeleteUnauthorizedResponseMessageAsync(request, cancellationToken);
@@ -299,7 +233,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<ApplicationProblemDetails> DeleteProblemDetailsAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await DeleteResponseMessageAsync(request, cancellationToken);
@@ -308,14 +242,14 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task DeleteAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		await DeleteResponseMessageAsync(request, cancellationToken);
 	}
 
 	public async Task<HttpStatusCode> DeleteUnauthorizedStatusCodeAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await DeleteUnauthorizedResponseMessageAsync(request, cancellationToken);
@@ -324,7 +258,7 @@ internal class PostCommentClient : IPostCommentClient
 	}
 
 	public async Task<HttpStatusCode> DeleteStatusCodeAsync(
-		DeletePostCommentApiRequest request,
+		DeletePostLikeApiRequest request,
 		CancellationToken cancellationToken)
 	{
 		var response = await DeleteResponseMessageAsync(request, cancellationToken);
