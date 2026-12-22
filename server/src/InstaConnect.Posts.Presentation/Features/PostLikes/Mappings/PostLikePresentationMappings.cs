@@ -85,10 +85,5 @@ internal class PostLikePresentationMappings : IRegister
 			.ConstructUsing(src => new(
 				src.Id,
 				src.UserId));
-
-		config.NewConfig<AddPostLikeApiResponse, AddPostLikeRouteApiResponse>()
-			.ConstructUsing(src => new(
-				src.Response.Id,
-				src.Response.UserId));
 	}
 }

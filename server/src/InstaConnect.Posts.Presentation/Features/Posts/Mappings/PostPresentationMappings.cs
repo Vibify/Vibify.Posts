@@ -91,8 +91,5 @@ internal class PostPresentationMappings : IRegister
 				  src.TotalCount,
 				  src.HasNextPage,
 				  src.HasPreviousPage));
-
-		config.NewConfig<AddPostApiResponse, AddPostRouteApiResponse>()
-			.ConstructUsing(src => new(src.Response.Id));
 	}
 }

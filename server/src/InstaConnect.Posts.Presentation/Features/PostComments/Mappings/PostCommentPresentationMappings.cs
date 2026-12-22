@@ -100,10 +100,5 @@ internal class PostCommentPresentationMappings : IRegister
 			.ConstructUsing(src => new(
 				src.Id,
 				src.CommentId));
-
-		config.NewConfig<AddPostCommentApiResponse, AddPostCommentRouteApiResponse>()
-			.ConstructUsing(src => new(
-				src.Response.Id,
-				src.Response.CommentId));
 	}
 }

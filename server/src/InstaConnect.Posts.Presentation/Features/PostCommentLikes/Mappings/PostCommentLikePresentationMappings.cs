@@ -89,11 +89,5 @@ internal class PostCommentLikePresentationMappings : IRegister
 				  src.TotalCount,
 				  src.HasNextPage,
 				  src.HasPreviousPage));
-
-		config.NewConfig<AddPostCommentLikeApiResponse, AddPostCommentLikeRouteApiResponse>()
-			.ConstructUsing(src => new(
-				src.Response.Id,
-				src.Response.CommentId,
-				src.Response.UserId));
 	}
 }

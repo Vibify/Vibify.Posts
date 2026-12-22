@@ -35,12 +35,8 @@ public class PostCommentLikeCommandController : ApiController
 		var commandRequest = _mapper.Map<AddPostCommentLikeCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddPostCommentLikeApiResponse>(commandResponse);
-		var routeValuesResponse = _mapper.Map<AddPostCommentLikeRouteApiResponse>(response);
 
-		return CreatedAtRoute(
-			PostCommentLikeRouteNames.GetById,
-			routeValuesResponse,
-			response);
+		return Created(response);
 	}
 
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/current
