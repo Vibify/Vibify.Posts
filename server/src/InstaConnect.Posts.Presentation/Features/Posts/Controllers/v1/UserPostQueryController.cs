@@ -22,7 +22,7 @@ public class UserPostQueryController : ApiController
 	}
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/posts
-	[HttpGet]
+	[HttpGet(Name = PostRouteNames.GetAllForUser)]
 	public async Task<ActionResult<GetAllPostsForUserApiResponse>> GetAllAsync(
 		GetAllPostsForUserApiRequest request,
 		CancellationToken cancellationToken)

@@ -26,7 +26,7 @@ public class PostCommandController : ApiController
 	}
 
 	// POST: api/posts
-	[HttpPost]
+	[HttpPost(Name = PostRouteNames.Add)]
 	[Authorize]
 	public async Task<ActionResult<AddPostApiResponse>> AddAsync(
 		AddPostApiRequest request,
@@ -40,7 +40,7 @@ public class PostCommandController : ApiController
 	}
 
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpPut(PostRoutes.Id)]
+	[HttpPut(PostRoutes.Id, Name = PostRouteNames.Update)]
 	[Authorize(PostAuthorizationPolicies.Update)]
 	public async Task<ActionResult<UpdatePostApiResponse>> UpdateAsync(
 		UpdatePostApiRequest request,
@@ -54,7 +54,7 @@ public class PostCommandController : ApiController
 	}
 
 	//DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpDelete(PostRoutes.Id)]
+	[HttpDelete(PostRoutes.Id, Name = PostRouteNames.Delete)]
 	[Authorize(PostAuthorizationPolicies.Delete)]
 	public async Task<ActionResult> DeleteAsync(
 		DeletePostApiRequest request,

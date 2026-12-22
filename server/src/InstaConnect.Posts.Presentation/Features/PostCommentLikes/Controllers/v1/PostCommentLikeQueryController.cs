@@ -24,7 +24,7 @@ public class PostCommentLikeQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes
-	[HttpGet]
+	[HttpGet(Name = PostCommentLikeRouteNames.GetAll)]
 	public async Task<ActionResult<GetAllPostCommentLikesApiResponse>> GetAllAsync(
 		GetAllPostCommentLikesApiRequest request,
 		CancellationToken cancellationToken)
@@ -37,7 +37,7 @@ public class PostCommentLikeQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpGet(PostCommentLikeRoutes.Id)]
+	[HttpGet(PostCommentLikeRoutes.Id, Name = PostCommentLikeRouteNames.GetById)]
 	public async Task<ActionResult<GetPostCommentLikeByIdApiResponse>> GetByIdAsync(
 		GetPostCommentLikeByIdApiRequest request,
 		CancellationToken cancellationToken)

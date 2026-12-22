@@ -26,7 +26,7 @@ public class PostCommentLikeCommandController : ApiController
 	}
 
 	// POST: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/current
-	[HttpPost]
+	[HttpPost(Name = PostCommentLikeRouteNames.Add)]
 	[Authorize]
 	public async Task<ActionResult<AddPostCommentLikeApiResponse>> AddAsync(
 		AddPostCommentLikeApiRequest request,
@@ -40,7 +40,7 @@ public class PostCommentLikeCommandController : ApiController
 	}
 
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/current
-	[HttpDelete(PostCommentLikeRoutes.Current)]
+	[HttpDelete(PostCommentLikeRoutes.Current, Name = PostCommentLikeRouteNames.DeleteCurrent)]
 	[Authorize]
 	public async Task<ActionResult> DeleteCurrentAsync(
 		DeleteCurrentPostCommentLikeApiRequest request,

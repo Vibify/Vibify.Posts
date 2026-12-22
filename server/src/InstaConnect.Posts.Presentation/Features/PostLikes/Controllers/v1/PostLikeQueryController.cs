@@ -24,7 +24,7 @@ public class PostLikeQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes
-	[HttpGet]
+	[HttpGet(Name = PostLikeRouteNames.GetAll)]
 	public async Task<ActionResult<GetAllPostLikesApiResponse>> GetAllAsync(
 		GetAllPostLikesApiRequest request,
 		CancellationToken cancellationToken)
@@ -37,7 +37,7 @@ public class PostLikeQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpGet(PostLikeRoutes.Id)]
+	[HttpGet(PostLikeRoutes.Id, Name = PostLikeRouteNames.GetById)]
 	public async Task<ActionResult<GetPostLikeByIdApiResponse>> GetByIdAsync(
 		GetPostLikeByIdApiRequest request,
 		CancellationToken cancellationToken)

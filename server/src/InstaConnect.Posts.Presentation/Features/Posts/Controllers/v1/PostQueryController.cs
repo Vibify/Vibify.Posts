@@ -23,7 +23,7 @@ public class PostQueryController : ApiController
 	}
 
 	// GET: api/posts
-	[HttpGet]
+	[HttpGet(Name = PostRouteNames.GetAll)]
 	public async Task<ActionResult<GetAllPostsApiResponse>> GetAllAsync(
 		GetAllPostsApiRequest request,
 		CancellationToken cancellationToken)
@@ -36,7 +36,7 @@ public class PostQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpGet(PostRoutes.Id)]
+	[HttpGet(PostRoutes.Id, Name = PostRouteNames.GetById)]
 	public async Task<ActionResult<GetPostByIdApiResponse>> GetByIdAsync(
 		GetPostByIdApiRequest request,
 		CancellationToken cancellationToken)

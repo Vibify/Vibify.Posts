@@ -23,7 +23,7 @@ public class PostCommentQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments
-	[HttpGet]
+	[HttpGet(Name = PostCommentRouteNames.GetAll)]
 	public async Task<ActionResult<GetAllPostCommentsApiResponse>> GetAllAsync(
 		GetAllPostCommentsApiRequest request,
 		CancellationToken cancellationToken)
@@ -36,7 +36,7 @@ public class PostCommentQueryController : ApiController
 	}
 
 	// GET: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpGet(PostCommentRoutes.Id)]
+	[HttpGet(PostCommentRoutes.Id, Name = PostCommentRouteNames.GetById)]
 	public async Task<ActionResult<GetPostCommentByIdApiResponse>> GetByIdAsync(
 		GetPostCommentByIdApiRequest request,
 		CancellationToken cancellationToken)

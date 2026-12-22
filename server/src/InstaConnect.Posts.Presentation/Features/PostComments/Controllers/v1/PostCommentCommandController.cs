@@ -26,7 +26,7 @@ public class PostCommentCommandController : ApiController
 	}
 
 	// POST: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments
-	[HttpPost]
+	[HttpPost(Name = PostCommentRouteNames.Add)]
 	[Authorize]
 	public async Task<ActionResult<AddPostCommentApiResponse>> AddAsync(
 		AddPostCommentApiRequest request,
@@ -40,7 +40,7 @@ public class PostCommentCommandController : ApiController
 	}
 
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpPut(PostCommentRoutes.Id)]
+	[HttpPut(PostCommentRoutes.Id, Name = PostCommentRouteNames.Update)]
 	[Authorize(PostCommentAuthorizationPolicies.Update)]
 	public async Task<ActionResult<UpdatePostCommentApiResponse>> UpdateAsync(
 		UpdatePostCommentApiRequest request,
@@ -54,7 +54,7 @@ public class PostCommentCommandController : ApiController
 	}
 
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/comments/5f0f2dd0-e957-4d72-8141-767a36fc6e95
-	[HttpDelete(PostCommentRoutes.Id)]
+	[HttpDelete(PostCommentRoutes.Id, Name = PostCommentRouteNames.Delete)]
 	[Authorize(PostCommentAuthorizationPolicies.Delete)]
 	public async Task<ActionResult> DeleteAsync(
 		DeletePostCommentApiRequest request,

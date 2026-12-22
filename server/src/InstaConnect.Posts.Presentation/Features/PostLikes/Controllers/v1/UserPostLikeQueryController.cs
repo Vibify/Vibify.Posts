@@ -23,7 +23,7 @@ public class UserPostLikeQueryController : ApiController
 	}
 
 	// GET: api/users/5f0f2dd0-e957-4d72-8141-767a36fc6e95/post-likes
-	[HttpGet]
+	[HttpGet(Name = PostLikeRouteNames.GetAllForUser)]
 	public async Task<ActionResult<GetAllPostLikesForUserApiResponse>> GetAllAsync(
 		GetAllPostLikesForUserApiRequest request,
 		CancellationToken cancellationToken)
