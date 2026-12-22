@@ -54,6 +54,16 @@ public class AddPostCommentFunctionalTests : BasePostCommentPresentationCommandF
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await CommentApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[PostIdTooShortData]
 	[PostIdTooLongData]

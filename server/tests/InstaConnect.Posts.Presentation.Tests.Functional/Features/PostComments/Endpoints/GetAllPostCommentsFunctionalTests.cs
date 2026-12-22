@@ -280,6 +280,19 @@ public class GetAllPostCommentsFunctionalTests : BasePostCommentPresentationQuer
 	}
 
 	[Fact]
+	public async Task GetAllAsync_ShouldHavePostNotFoundProblemDetails_WhenPostNotFound()
+	{
+		// Arrange
+		await ServiceScope.DeleteAsync(Post, CancellationToken);
+
+		// Act
+		var response = await CommentApiClient.GetAllProblemDetailsAsync(_request, _accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyPostNotFound(_request);
+	}
+
+	[Fact]
 	public async Task GetAllAsync_ShouldHaveOkStatusCode_WhenRequestIsValid()
 	{
 		// Act

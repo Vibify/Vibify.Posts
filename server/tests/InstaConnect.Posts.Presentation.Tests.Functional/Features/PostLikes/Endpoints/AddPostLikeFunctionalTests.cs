@@ -51,6 +51,16 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task AddAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await LikeApiClient.AddProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[PostIdTooShortData]
 	[PostIdTooLongData]

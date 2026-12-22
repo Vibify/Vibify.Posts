@@ -55,6 +55,16 @@ public class UpdatePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	}
 
 	[Fact]
+	public async Task UpdateAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.UpdateProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
+	[Fact]
 	public async Task UpdateAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
@@ -66,6 +76,20 @@ public class UpdatePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldHaveForbiddenProblemDetails_WhenUserIsNotOwner()
+	{
+		// Arrange
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).Build();
+
+		// Act
+		var response = await ApiClient.UpdateProblemDetailsAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]

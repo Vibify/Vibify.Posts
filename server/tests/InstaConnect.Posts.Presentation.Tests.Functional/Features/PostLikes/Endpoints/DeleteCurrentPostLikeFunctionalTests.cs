@@ -53,6 +53,16 @@ public class DeleteCurrentPostLikeFunctionalTests : BasePostLikePresentationComm
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task DeleteCurrentAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await LikeApiClient.DeleteCurrentProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[PostIdTooShortData]
 	[PostIdTooLongData]

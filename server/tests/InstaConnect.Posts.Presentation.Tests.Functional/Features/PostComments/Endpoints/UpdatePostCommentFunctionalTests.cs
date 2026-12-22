@@ -54,6 +54,16 @@ public class UpdatePostCommentFunctionalTests : BasePostCommentPresentationComma
 	}
 
 	[Fact]
+	public async Task UpdateAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await CommentApiClient.UpdateProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
+	[Fact]
 	public async Task UpdateAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
@@ -65,6 +75,20 @@ public class UpdatePostCommentFunctionalTests : BasePostCommentPresentationComma
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Fact]
+	public async Task UpdateAsync_ShouldHaveForbiddenProblemDetails_WhenUserIsNotOwner()
+	{
+		// Arrange
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).Build();
+
+		// Act
+		var response = await CommentApiClient.UpdateProblemDetailsAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]

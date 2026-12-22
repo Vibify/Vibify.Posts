@@ -52,6 +52,16 @@ public class DeleteCurrentPostCommentLikeFunctionalTests : BasePostCommentLikePr
 		response.ShouldBeUnauthorized();
 	}
 
+	[Fact]
+	public async Task DeleteCurrentAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await CommentLikeApiClient.DeleteCurrentProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
 	[Theory]
 	[PostIdTooShortData]
 	[PostIdTooLongData]

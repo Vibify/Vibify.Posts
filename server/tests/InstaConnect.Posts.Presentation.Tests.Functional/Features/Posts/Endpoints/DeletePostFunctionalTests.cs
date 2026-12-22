@@ -60,6 +60,16 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 	}
 
 	[Fact]
+	public async Task DeleteAsync_ShouldReturnUnauthorizedProblemDetails_WhenRequestIsUnauthorized()
+	{
+		// Act
+		var response = await ApiClient.DeleteProblemDetailsAsync(_request, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyUnauthorized();
+	}
+
+	[Fact]
 	public async Task DeleteAsync_ShouldHaveForbiddenStatusCode_WhenUserIsNotOwner()
 	{
 		// Arrange
@@ -71,6 +81,20 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Fact]
+	public async Task DeleteAsync_ShouldHaveForbiddenProblemDetails_WhenUserIsNotOwner()
+	{
+		// Arrange
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).Build();
+
+		// Act
+		var response = await ApiClient.DeleteProblemDetailsAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]
@@ -87,6 +111,22 @@ public class DeletePostFunctionalTests : BasePostPresentationCommandFunctionalTe
 
 		// Assert
 		response.ShouldBeForbidden();
+	}
+
+	[Theory]
+	[UserRolesEmptyData]
+	public async Task DeleteAsync_ShouldHaveForbiddenProblemDetails_WhenRoleIsInvalid(
+		IRoleCollectionTransformer transformer)
+	{
+		// Arrange
+		var userId = Users.FirstNot(User).Id;
+		var accessToken = _accessTokenBuilder.WithId(userId).WithRoles(transformer).Build();
+
+		// Act
+		var response = await ApiClient.DeleteProblemDetailsAsync(_request, accessToken, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfyForbidden();
 	}
 
 	[Theory]
