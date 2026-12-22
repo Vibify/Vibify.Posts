@@ -35,8 +35,12 @@ public class PostLikeCommandController : ApiController
 		var commandRequest = _mapper.Map<AddPostLikeCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddPostLikeApiResponse>(commandResponse);
+		var routeValuesResponse = _mapper.Map<AddPostLikeRouteApiResponse>(response);
 
-		return Created(response);
+		return CreatedAtRoute(
+			PostLikeRouteNames.GetById,
+			routeValuesResponse,
+			response);
 	}
 
 	// DELETE: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95/likes/current

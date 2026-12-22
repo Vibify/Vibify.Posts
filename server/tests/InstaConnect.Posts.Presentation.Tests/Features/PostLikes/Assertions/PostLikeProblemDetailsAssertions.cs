@@ -99,7 +99,7 @@ public static class PostLikeProblemDetailsAssertions
 			Func<TRequest, string> idPropertyExpression,
 			Func<TRequest, string> userIdPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				PostLikeExceptionErrorMessages.GetAlreadyExistsMessage(
 					new(
 						new(idPropertyExpression(request)),

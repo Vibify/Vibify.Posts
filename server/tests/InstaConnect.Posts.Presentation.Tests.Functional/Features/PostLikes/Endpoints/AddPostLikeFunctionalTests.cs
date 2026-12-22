@@ -182,7 +182,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostLikeAlreadyExists()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostLikeAlreadyExists()
 	{
 		// Arrange
 		await ServiceScope.AddAsync(PostLike, CancellationToken);
@@ -191,12 +191,12 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var response = await LikeApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostLikeAlreadyExistsAndIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostLikeAlreadyExistsAndIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -207,12 +207,12 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var response = await LikeApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostLikeAlreadyExistsAndUserIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostLikeAlreadyExistsAndUserIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -224,7 +224,7 @@ public class AddPostLikeFunctionalTests : BasePostLikePresentationCommandFunctio
 		var response = await LikeApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]

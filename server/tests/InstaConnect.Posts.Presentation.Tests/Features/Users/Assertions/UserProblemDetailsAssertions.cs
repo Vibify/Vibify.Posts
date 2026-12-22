@@ -77,7 +77,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> idPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetAlreadyExistsMessage(new(idPropertyExpression(request))));
 		}
 
@@ -85,7 +85,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> namePropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetNameAlreadyExistsMessage(new(namePropertyExpression(request))));
 		}
 
@@ -93,7 +93,7 @@ public static class UserProblemDetailsAssertions
 			TRequest request,
 			Func<TRequest, string> emailPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				UserExceptionErrorMessages.GetEmailAlreadyExistsMessage(new(emailPropertyExpression(request))));
 		}
 	}

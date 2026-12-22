@@ -2,7 +2,7 @@ using InstaConnect.Posts.Domain.Features.PostCommentLikes.Utilities;
 
 namespace InstaConnect.Posts.Domain.Features.PostCommentLikes.Exceptions;
 
-public class PostCommentLikeAlreadyExistsException : BadRequestException
+public class PostCommentLikeAlreadyExistsException : ConflictException
 {
 	public PostCommentLikeAlreadyExistsException(PostCommentLikeId id)
 		: base(PostCommentLikeExceptionErrorMessages.GetAlreadyExistsMessage(id))

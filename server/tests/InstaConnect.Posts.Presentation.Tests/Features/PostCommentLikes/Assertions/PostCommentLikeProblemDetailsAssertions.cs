@@ -142,7 +142,7 @@ public static class PostCommentLikeProblemDetailsAssertions
 			Func<TRequest, string> commentIdPropertyExpression,
 			Func<TRequest, string> userIdPropertyExpression)
 		{
-			problemDetails.ShouldSatisfyBadRequest(
+			problemDetails.ShouldSatisfyConflict(
 				PostCommentLikeExceptionErrorMessages.GetAlreadyExistsMessage(
 					new(
 						new(

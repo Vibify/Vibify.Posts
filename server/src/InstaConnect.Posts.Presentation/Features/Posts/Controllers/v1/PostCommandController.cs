@@ -35,8 +35,12 @@ public class PostCommandController : ApiController
 		var commandRequest = _mapper.Map<AddPostCommandRequest>(request);
 		var commandResponse = await _sender.SendAsync(commandRequest, cancellationToken);
 		var response = _mapper.Map<AddPostApiResponse>(commandResponse);
+		var routeValuesResponse = _mapper.Map<AddPostRouteApiResponse>(response);
 
-		return Created(response);
+		return CreatedAtRoute(
+			PostRouteNames.GetById,
+			routeValuesResponse,
+			response);
 	}
 
 	// PUT: api/posts/5f0f2dd0-e957-4d72-8141-767a36fc6e95

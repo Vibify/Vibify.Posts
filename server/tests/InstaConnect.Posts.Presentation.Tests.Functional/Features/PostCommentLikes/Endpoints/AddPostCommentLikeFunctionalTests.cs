@@ -239,7 +239,7 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 	}
 
 	[Fact]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostCommentLikeAlreadyExists()
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostCommentLikeAlreadyExists()
 	{
 		// Arrange
 		await ServiceScope.AddAsync(PostCommentLike, CancellationToken);
@@ -248,12 +248,12 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		var response = await CommentLikeApiClient.AddStatusCodeAsync(_request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[PostIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostCommentLikeAlreadyExistsAndIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostCommentLikeAlreadyExistsAndIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -264,12 +264,12 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		var response = await CommentLikeApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[PostCommentIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostCommentLikeAlreadyExistsAndCommentIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostCommentLikeAlreadyExistsAndCommentIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -280,12 +280,12 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		var response = await CommentLikeApiClient.AddStatusCodeAsync(request, _accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Theory]
 	[UserIdDifferentCaseData]
-	public async Task AddAsync_ShouldHaveBadRequestStatusCode_WhenPostCommentLikeAlreadyExistsAndUserIdIsInvalid(
+	public async Task AddAsync_ShouldHaveConflictStatusCode_WhenPostCommentLikeAlreadyExistsAndUserIdIsInvalid(
 		IStringTransformer transformer)
 	{
 		// Arrange
@@ -297,7 +297,7 @@ public class AddPostCommentLikeFunctionalTests : BasePostCommentLikePresentation
 		var response = await CommentLikeApiClient.AddStatusCodeAsync(request, accessToken, CancellationToken);
 
 		// Assert
-		response.ShouldBeBadRequest();
+		response.ShouldBeConflict();
 	}
 
 	[Fact]
