@@ -1,7 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application\Vibify.Common.Application.csproj" />
+    <PackageReference Include="Vibify.Common.Application" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Vibify.Posts.Domain\Vibify.Posts.Domain.csproj" />
   </ItemGroup>
 

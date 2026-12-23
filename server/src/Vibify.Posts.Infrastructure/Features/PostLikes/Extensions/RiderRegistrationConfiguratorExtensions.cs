@@ -1,7 +1,7 @@
+using MassTransit;
+
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
 using Vibify.Posts.Events.Features.PostLikes;
-
-using MassTransit;
 
 namespace Vibify.Posts.Infrastructure.Features.PostLikes.Extensions;
 

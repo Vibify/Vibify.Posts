@@ -1,10 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Posts.Application.Features.PostLikes.Commands.Add;
 using Vibify.Posts.Application.Features.PostLikes.Commands.Delete;
 using Vibify.Posts.Presentation.Features.PostLikes.Models.Requests;
 using Vibify.Posts.Presentation.Features.PostLikes.Models.Responses;
 using Vibify.Posts.Presentation.Features.PostLikes.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Posts.Presentation.Features.PostLikes.Controllers.v1;
 

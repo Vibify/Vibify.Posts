@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Events\Vibify.Common.Events.csproj" />
-    <ProjectReference Include="..\..\Identity\Vibify.Identity.Events\Vibify.Identity.Events.csproj" />
+    <PackageReference Include="Vibify.Common.Events" />
+    <PackageReference Include="Vibify.Identity.Events" />
   </ItemGroup>
 
 </Project>

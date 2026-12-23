@@ -1,7 +1,7 @@
+using MassTransit;
+
 using Vibify.Common.Infrastructure.Features.Events.Extensions;
 using Vibify.Posts.Events.Features.PostComments;
-
-using MassTransit;
 
 namespace Vibify.Posts.Infrastructure.Features.PostComments.Extensions;
 

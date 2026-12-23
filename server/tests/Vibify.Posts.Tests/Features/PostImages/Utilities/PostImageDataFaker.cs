@@ -1,6 +1,6 @@
-using Vibify.Posts.Domain.Features.PostImages.Utilities;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Posts.Domain.Features.PostImages.Utilities;
 
 namespace Vibify.Posts.Tests.Features.PostImages.Utilities;
 

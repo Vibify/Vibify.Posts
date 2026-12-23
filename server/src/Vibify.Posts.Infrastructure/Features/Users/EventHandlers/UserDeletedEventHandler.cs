@@ -1,9 +1,9 @@
+using MassTransit;
+
 using Vibify.Common.Application.Features.Requests.Abstractions;
 using Vibify.Common.Infrastructure.Features.Events.Abstractions;
 using Vibify.Identity.Events.Features.Users;
 using Vibify.Posts.Application.Features.Users.Commands.Delete;
-
-using MassTransit;
 
 namespace Vibify.Posts.Infrastructure.Features.Users.EventHandlers;
 

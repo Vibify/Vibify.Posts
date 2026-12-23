@@ -1,6 +1,6 @@
-using Vibify.Posts.Domain.Features.Posts.Utilities;
-
 using Microsoft.AspNetCore.Http;
+
+using Vibify.Posts.Domain.Features.Posts.Utilities;
 
 namespace Vibify.Posts.Application.Features.Posts.Extensions;
 

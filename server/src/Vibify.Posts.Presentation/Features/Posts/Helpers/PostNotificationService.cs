@@ -1,8 +1,8 @@
+using Microsoft.AspNetCore.SignalR;
+
 using Vibify.Posts.Domain.Features.Posts.Abstractions;
 using Vibify.Posts.Domain.Features.Posts.Models.Requests;
 using Vibify.Posts.Presentation.Features.Posts.Abstractions;
-
-using Microsoft.AspNetCore.SignalR;
 
 namespace Vibify.Posts.Presentation.Features.Posts.Helpers;
 

@@ -1,8 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Common.Presentation.Features.Authorizations.Extensions;
 using Vibify.Posts.Domain.Features.Posts.Abstractions;
 using Vibify.Posts.Presentation.Features.Posts.Abstractions;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Posts.Presentation.Features.Posts.Helpers.Authorizations;
 

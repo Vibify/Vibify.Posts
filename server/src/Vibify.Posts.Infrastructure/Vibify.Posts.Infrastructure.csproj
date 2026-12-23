@@ -1,15 +1,18 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Common\Vibify.Common.Infrastructure\Vibify.Common.Infrastructure.csproj" />
+    <PackageReference Include="Vibify.Common.Infrastructure" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Vibify.Posts.Application\Vibify.Posts.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup Label="Common">
+    <Using Include="Microsoft.Extensions.AI" />
     <Using Include="Vibify.Common.Domain.Features.Mappers.Abstractions" />
     <Using Include="Vibify.Posts.Domain.Features.Common.Models.Requests" />
     <Using Include="Vibify.Posts.Infrastructure.Features.Common.Extensions" />
-    <Using Include="Microsoft.Extensions.AI" />
   </ItemGroup>
 
   <ItemGroup Label="Users">

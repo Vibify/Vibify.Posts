@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\src\Services\Posts\Vibify.Posts.Infrastructure\Vibify.Posts.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Vibify.Posts.Infrastructure\Vibify.Posts.Infrastructure.csproj" />
     <ProjectReference Include="..\Vibify.Posts.Infrastructure.Tests\Vibify.Posts.Infrastructure.Tests.csproj" />
   </ItemGroup>
 

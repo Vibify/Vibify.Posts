@@ -1,3 +1,6 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+
 using Vibify.Common.Domain.Features.Mappers.Extensions;
 using Vibify.Common.Domain.Features.Validations.Extensions;
 using Vibify.Common.Infrastructure.Features.AccessTokens.Extensions;
@@ -17,9 +20,6 @@ using Vibify.Posts.Infrastructure.Features.PostCommentImages.Extensions;
 using Vibify.Posts.Infrastructure.Features.PostCommentLikes.Extensions;
 using Vibify.Posts.Infrastructure.Features.PostImages.Extensions;
 using Vibify.Posts.Infrastructure.Features.PostLikes.Extensions;
-
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
 
 namespace Vibify.Posts.Infrastructure.Features.Common.Extensions;
 

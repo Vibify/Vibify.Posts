@@ -1,10 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
+
 using Vibify.Posts.Application.Features.Posts.Commands.Add;
 using Vibify.Posts.Application.Features.Posts.Commands.Delete;
 using Vibify.Posts.Application.Features.Posts.Commands.Update;
 using Vibify.Posts.Presentation.Features.Posts.Models.Requests;
 using Vibify.Posts.Presentation.Features.Posts.Utilities;
-
-using Microsoft.AspNetCore.Authorization;
 
 namespace Vibify.Posts.Presentation.Features.Posts.Controllers.v1;
 
