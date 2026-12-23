@@ -50,7 +50,7 @@ services:
   # Creates the users that this service receives through Kafka.
   identity-svc:
     <<: *service
-    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}identity-svc:${IDENTITY_VERSION:-1.0.0}
+    image: ${DOCKER_REGISTRY-ghcr.io/vibify/}identity-svc:${IDENTITY_VERSION:-1.0.1}
     environment:
       <<: *environment
       MongoConfiguration__Name: vibify_identity

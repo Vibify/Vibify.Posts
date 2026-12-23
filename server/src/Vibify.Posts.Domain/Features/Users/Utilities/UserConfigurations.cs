@@ -8,10 +8,10 @@ public static class UserConfigurations
 	public const int EmailMinLength = 7;
 	public const int EmailMaxLength = 100;
 
-	public const int FirstNameMinLength = 7;
+	public const int FirstNameMinLength = 2;
 	public const int FirstNameMaxLength = 100;
 
-	public const int LastNameMinLength = 7;
+	public const int LastNameMinLength = 2;
 	public const int LastNameMaxLength = 100;
 
 	public const int NameMinLength = 7;
