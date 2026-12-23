@@ -1,4 +1,4 @@
-# Contributing to Vibify
+# Contributing to Vibify.Posts
 
 ## Workflow
 
@@ -12,18 +12,19 @@ CI must pass (the **All Checks Passed** check) before a pull request is merged.
 ## Local Checks
 
 ```bash
+cd server
 dotnet tool restore
-dotnet build Vibify.sln --configuration Release
-dotnet format Vibify.sln --verify-no-changes
-dotnet test Vibify.sln --configuration Release   # requires Docker for Testcontainers
+dotnet build Vibify.Posts.sln --configuration Release
+dotnet format Vibify.Posts.sln --verify-no-changes
+dotnet test Vibify.Posts.sln --configuration Release   # requires Docker for Testcontainers
 ```
 
-The build treats warnings as errors and enforces code style, so a clean build is required.
+The build treats warnings as errors and enforces code style, so a clean build is required. Restoring packages needs the token described in the [README](../README.md#package-access).
 
 ## Conventions
 
-- **Architecture:** each service is split into `Domain`, `Application`, `Infrastructure`, `Presentation` and `Events` projects. Dependencies point inwards (Presentation → Infrastructure → Application → Domain → Events), and each layer may also reference its `Common` counterpart.
+- **Architecture:** dependencies point inwards (Presentation → Infrastructure → Application → Domain → Events), and each layer may also use its `Vibify.Common` package.
 - **Feature folders:** code is grouped by feature (`Features/<Feature>/...`), not by technical type.
-- **Cross-service communication:** services never reference each other's internals. Only `<Service>.Events` projects may be shared, and communication goes through Kafka.
-- **Packages:** versions are managed centrally in [Directory.Packages.props](../Directory.Packages.props). Don't add `Version` attributes to `PackageReference` items.
+- **Cross-service communication:** services share only their `Events` packages and communicate through Kafka.
+- **Packages:** versions are managed centrally in [Directory.Packages.props](../server/Directory.Packages.props). Don't add `Version` attributes to `PackageReference` items.
 - **Tests:** add tests to the matching `*.Tests.Unit`, `*.Tests.Integration` or `*.Tests.Functional` project for the layer you change.

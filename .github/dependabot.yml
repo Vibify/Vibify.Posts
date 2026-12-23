@@ -1,5 +1,12 @@
 version: 2
 
+registries:
+  vibify:
+    type: nuget-feed
+    url: https://nuget.pkg.github.com/Vibify/index.json
+    username: vibify
+    password: ${{ secrets.VIBIFY_PACKAGES_TOKEN }}
+
 updates:
   - package-ecosystem: github-actions
     target-branch: development
@@ -13,23 +20,18 @@ updates:
         patterns: ['*']
 
   - package-ecosystem: nuget
+    registries: [vibify]
     target-branch: development
-    directory: /
+    directory: /server
     schedule:
       interval: weekly
     groups:
       nuget:
         patterns: ['*']
-    ignore:
-      - dependency-name: 'MassTransit*'
-        versions: ['>= 9.0.0']
-      - dependency-name: 'MediatR'
-        versions: ['>= 13.0.0']
 
   - package-ecosystem: docker
     target-branch: development
-    directories:
-      - /src/Services/*/Vibify.*.Presentation
+    directory: /server/src/Vibify.Posts.Presentation
     schedule:
       interval: weekly
     groups:
