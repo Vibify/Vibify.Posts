@@ -190,18 +190,38 @@ jobs:
           name: coverage-report
           path: server/coverage-report
 
-  compose-validate:
-    name: Docker Compose Validation
+  compose-start:
+    name: Docker Compose Start
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
 
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Validate compose.yaml
-        working-directory: ${{ github.workspace }}
-        run: docker compose --env-file .env.example config --quiet
+      - name: Start the service
+        run: docker compose --env-file .env.example up --detach --build --quiet-pull
+
+      - name: Wait until the service is healthy
+        run: curl --silent --show-error --fail --retry 60 --retry-delay 2 --retry-all-errors --output /dev/null http://localhost:8082/healthz
+
+      - name: Wait until users arrive from Identity
+        run: |
+          for _ in $(seq 60); do
+            USERS=$(docker compose exec -T mongo mongosh --quiet -u vibify -p vibify --authenticationDatabase admin --eval 'db.getSiblingDB("vibify_posts").users.countDocuments()' || true)
+            if [[ "$USERS" =~ ^[1-9] ]]; then echo "Users: $USERS"; exit 0; fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Show state and logs
+        if: failure()
+        run: |
+          docker compose ps --all
+          docker compose logs --tail 60
 
   docker:
     name: Docker Image
@@ -255,7 +275,7 @@ jobs:
 
   ci-success:
     name: All Checks Passed
-    needs: [checks, discover-tests, build-test, coverage, compose-validate, docker]
+    needs: [checks, discover-tests, build-test, coverage, compose-start, docker]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
