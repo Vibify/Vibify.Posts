@@ -1,0 +1,5 @@
+namespace Vibify.Posts.Domain.Features.PostLikes.Models.Requests;
+
+public record GetPostLikeByIdQuery(
+	PostLikeId Id,
+	CurrentUserQuery CurrentUser) : ICurrentUserableQuery;

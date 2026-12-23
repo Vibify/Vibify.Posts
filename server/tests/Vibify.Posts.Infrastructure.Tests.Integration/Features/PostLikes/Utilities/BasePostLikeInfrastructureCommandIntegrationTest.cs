@@ -1,0 +1,17 @@
+using Vibify.Posts.Domain.Features.PostLikes.Abstractions;
+
+namespace Vibify.Posts.Infrastructure.Tests.Integration.Features.PostLikes.Utilities;
+
+public abstract class BasePostLikeInfrastructureCommandIntegrationTest : BasePostLikeWebCommandTest
+{
+	protected IPostLikeCommandRepository Repository { get; }
+
+	protected IPostLikeIncludeBuilderFactory IncludeBuilderFactory { get; }
+
+	protected BasePostLikeInfrastructureCommandIntegrationTest(PostsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+		Repository = ServiceScope.GetPostLikeCommandRepository();
+		IncludeBuilderFactory = ServiceScope.GetPostLikeIncludeBuilderFactory();
+	}
+}

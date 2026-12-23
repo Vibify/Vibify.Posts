@@ -1,0 +1,3 @@
+namespace Vibify.Posts.Domain.Features.PostLikes.Models.Requests;
+
+public record DeletePostLikeCommand(PostLikeId Id);

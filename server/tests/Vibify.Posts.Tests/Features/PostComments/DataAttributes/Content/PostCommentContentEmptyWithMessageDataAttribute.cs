@@ -1,0 +1,4 @@
+namespace Vibify.Posts.Tests.Features.PostComments.DataAttributes.Content;
+
+[AttributeUsage(AttributeTargets.Method, AllowMultiple = true, Inherited = true)]
+public sealed class PostCommentContentEmptyWithMessageDataAttribute : EmptyStringWithMessageDataAttribute;

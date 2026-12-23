@@ -1,0 +1,3 @@
+namespace Vibify.Posts.Infrastructure.Features.PostLikes.Abstractions;
+
+public interface IPostLikesForUserSortTermerFactory : ISortTermerFactory<PostLikesForUserSortTerm, IPostLikesForUserSortTermer, PostLikeResponse>;

@@ -1,0 +1,120 @@
+using Vibify.Posts.Domain.Features.PostCommentLikes.Models.Responses;
+using Vibify.Posts.Domain.Features.PostCommentLikes.Models.ValueObjects;
+using Vibify.Posts.Domain.Features.PostComments.Models.Responses;
+using Vibify.Posts.Domain.Features.PostLikes.Models.Responses;
+using Vibify.Posts.Domain.Features.PostLikes.Models.ValueObjects;
+using Vibify.Posts.Domain.Features.Posts.Models.Responses;
+using Vibify.Posts.Domain.Features.Users.Models.Responses;
+using Vibify.Posts.Infrastructure.Features.Users.EventHandlers;
+
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Vibify.Posts.Infrastructure.Tests.Features.Users.Utilities;
+
+public static class UserSetups
+{
+	extension(IServiceProvider serviceProvider)
+	{
+		public UserAddedEventHandler GetUserAddedEventHandler()
+		{
+			return serviceProvider.GetRequiredService<UserAddedEventHandler>();
+		}
+
+		public UserUpdatedEventHandler GetUserUpdatedEventHandler()
+		{
+			return serviceProvider.GetRequiredService<UserUpdatedEventHandler>();
+		}
+
+		public UserDeletedEventHandler GetUserDeletedEventHandler()
+		{
+			return serviceProvider.GetRequiredService<UserDeletedEventHandler>();
+		}
+	}
+
+	extension(IServiceScope serviceScope)
+	{
+		public UserAddedEventHandler GetUserAddedEventHandler()
+		{
+			return serviceScope.ServiceProvider.GetUserAddedEventHandler();
+		}
+
+		public UserUpdatedEventHandler GetUserUpdatedEventHandler()
+		{
+			return serviceScope.ServiceProvider.GetUserUpdatedEventHandler();
+		}
+
+		public UserDeletedEventHandler GetUserDeletedEventHandler()
+		{
+			return serviceScope.ServiceProvider.GetUserDeletedEventHandler();
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			User user,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(user.Id, user.Id, cancellationToken);
+		}
+
+		public async Task<UserResponse?> GetCacheByIdAsync(
+			UserId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
+		public async Task SetupUpdateUserCacheAsync(
+			User user,
+			ICollection<Post> posts,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupUpdateUserCacheAsync(user, posts, postLikes, postComments, postCommentLikes, user.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<PostResponse>> GetCacheByIdRangeAsync(
+			User user,
+			IEnumerable<PostId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(
+			User user,
+			IEnumerable<PostLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentResponse>> GetCacheByIdRangeAsync(
+			User user,
+			IEnumerable<PostCommentId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentLikeResponse>> GetCacheByIdRangeAsync(
+			User user,
+			IEnumerable<PostCommentLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, user.Id, cancellationToken);
+		}
+
+		public async Task SetupDeleteUserCacheAsync(
+			User user,
+			ICollection<Post> posts,
+			ICollection<PostLike> postLikes,
+			ICollection<PostComment> postComments,
+			ICollection<PostCommentLike> postCommentLikes,
+			CancellationToken cancellationToken)
+		{
+			await serviceScope.SetupDeleteUserCacheAsync(user, posts, postLikes, postComments, postCommentLikes, user.Id, cancellationToken);
+		}
+	}
+}

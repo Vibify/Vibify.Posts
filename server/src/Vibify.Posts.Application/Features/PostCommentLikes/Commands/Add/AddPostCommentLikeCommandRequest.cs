@@ -1,0 +1,3 @@
+namespace Vibify.Posts.Application.Features.PostCommentLikes.Commands.Add;
+
+public record AddPostCommentLikeCommandRequest(string Id, string CommentId, string UserId) : ICommandRequest<AddPostCommentLikeCommandResponse>;

@@ -1,0 +1,9 @@
+namespace Vibify.Posts.Domain.Tests.Features.PostCommentLikes.Builders;
+
+public class GetPostCommentLikeByIdQueryBuilderFactory
+{
+	public GetPostCommentLikeByIdQueryBuilder Create(PostCommentLike postCommentLike)
+	{
+		return new(postCommentLike);
+	}
+}

@@ -1,0 +1,56 @@
+using Vibify.Posts.Domain.Features.PostCommentLikes.Models.Responses;
+using Vibify.Posts.Domain.Features.PostCommentLikes.Models.ValueObjects;
+using Vibify.Posts.Domain.Features.PostComments.Models.Responses;
+using Vibify.Posts.Domain.Features.PostLikes.Models.Responses;
+using Vibify.Posts.Domain.Features.PostLikes.Models.ValueObjects;
+using Vibify.Posts.Domain.Features.Posts.Models.Responses;
+
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Vibify.Posts.Infrastructure.Tests.Features.Posts.Utilities;
+
+public static class PostSetups
+{
+	extension(IServiceScope serviceScope)
+	{
+		public async Task<PostResponse?> GetCacheByIdAsync(
+			Post post,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(post.Id, post.UserId, cancellationToken);
+		}
+
+		public async Task<PostResponse?> GetCacheByIdAsync(
+			PostId id,
+			CurrentUserQuery currentUserQuery,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdAsync(id, currentUserQuery.Id, cancellationToken);
+		}
+
+		public async Task<ICollection<PostLikeResponse>> GetCacheByIdRangeAsync(
+			Post post,
+			IEnumerable<PostLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentResponse>> GetCacheByIdRangeAsync(
+			Post post,
+			IEnumerable<PostCommentId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
+		}
+
+		public async Task<ICollection<PostCommentLikeResponse>> GetCacheByIdRangeAsync(
+			Post post,
+			IEnumerable<PostCommentLikeId> ids,
+			CancellationToken cancellationToken)
+		{
+			return await serviceScope.GetCacheByIdRangeAsync(ids, post.UserId, cancellationToken);
+		}
+	}
+
+}

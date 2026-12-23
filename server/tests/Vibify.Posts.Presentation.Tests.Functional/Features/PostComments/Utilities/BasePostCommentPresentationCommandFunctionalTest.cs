@@ -1,0 +1,40 @@
+using Vibify.Common.Infrastructure.Features.AccessTokens.Abstractions;
+using Vibify.Common.Tests.Features.Utilities;
+using Vibify.Posts.Presentation.Tests.Features.PostComments.Abstractions;
+using Vibify.Posts.Presentation.Tests.Features.PostComments.Extensions;
+using Vibify.Posts.Tests.Features.PostComments.Abstractions;
+using Vibify.Posts.Tests.Features.PostComments.Extensions;
+
+namespace Vibify.Posts.Presentation.Tests.Functional.Features.PostComments.Utilities;
+
+public abstract class BasePostCommentPresentationCommandFunctionalTest : BasePostCommentWebCommandTest
+{
+	protected IPostCommentApiClient CommentApiClient { get; }
+
+	protected IPostCommentEventClient CommentEventClient { get; }
+
+	protected IBaseAccessTokenGenerator BaseAccessTokenGenerator { get; }
+
+	protected IPostCommentNotificationClient CommentNotificationClient { get; }
+
+	protected BasePostCommentPresentationCommandFunctionalTest(PostsWebApplicationFactory webApplicationFactory) : base(webApplicationFactory)
+	{
+		CommentApiClient = webApplicationFactory.CreateCommentApiClient();
+		CommentEventClient = webApplicationFactory.CreateCommentEventClient();
+		BaseAccessTokenGenerator = ServiceScope.GetBaseAccessTokenGenerator();
+		CommentNotificationClient = webApplicationFactory.CreateCommentNotificationClient(UserId);
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await base.InitializeAsync();
+		await CommentEventClient.StartAsync(CancellationToken);
+		await CommentNotificationClient.StartAsync(CancellationToken);
+	}
+
+	public override async Task DisposeAsync()
+	{
+		await CommentEventClient.StopAsync(CancellationToken);
+		await CommentNotificationClient.StopAsync(CancellationToken);
+	}
+}

@@ -1,0 +1,57 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Services\Posts\Vibify.Posts.Infrastructure\Vibify.Posts.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application.Tests\Vibify.Common.Application.Tests.csproj" />
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Infrastructure.Tests\Vibify.Common.Infrastructure.Tests.csproj" />
+    <ProjectReference Include="..\Vibify.Posts.Tests\Vibify.Posts.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Identity.Events.Features.Users" />
+    <Using Include="Vibify.Posts.Domain.Features.Users.Models.Entities" />
+    <Using Include="Vibify.Posts.Domain.Features.Users.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Features.Users.Models.ValueObjects" />
+    <Using Include="Vibify.Posts.Infrastructure.Tests.Features.Users.Utilities" />
+    <Using Include="Vibify.Posts.Tests.Features.Users.Assertions" />
+    <Using Include="Vibify.Posts.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostCommentImages">
+    <Using Include="Vibify.Posts.Domain.Features.PostCommentImages.Models.Entities" />
+    <Using Include="Vibify.Posts.Tests.Features.PostCommentImages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostCommentLikes">
+    <Using Include="Vibify.Posts.Domain.Features.PostCommentLikes.Models.Entities" />
+    <Using Include="Vibify.Posts.Domain.Features.PostCommentLikes.Models.Requests" />
+    <Using Include="Vibify.Posts.Tests.Features.PostCommentLikes.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostComments">
+    <Using Include="Vibify.Posts.Domain.Features.PostComments.Models.Entities" />
+    <Using Include="Vibify.Posts.Domain.Features.PostComments.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Features.PostComments.Models.ValueObjects" />
+    <Using Include="Vibify.Posts.Tests.Features.PostComments.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostImages">
+    <Using Include="Vibify.Posts.Domain.Features.PostImages.Models.Entities" />
+    <Using Include="Vibify.Posts.Tests.Features.PostImages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostLikes">
+    <Using Include="Vibify.Posts.Domain.Features.PostLikes.Models.Entities" />
+    <Using Include="Vibify.Posts.Domain.Features.PostLikes.Models.Requests" />
+    <Using Include="Vibify.Posts.Tests.Features.PostLikes.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Posts">
+    <Using Include="Vibify.Posts.Domain.Features.Posts.Models.Entities" />
+    <Using Include="Vibify.Posts.Domain.Features.Posts.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Features.Posts.Models.ValueObjects" />
+    <Using Include="Vibify.Posts.Infrastructure.Tests.Features.Posts.Utilities" />
+    <Using Include="Vibify.Posts.Tests.Features.Posts.Utilities" />
+  </ItemGroup>
+
+</Project>

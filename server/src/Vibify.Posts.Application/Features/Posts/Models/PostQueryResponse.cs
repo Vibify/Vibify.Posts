@@ -1,0 +1,17 @@
+using Vibify.Posts.Application.Features.PostImages.Models;
+
+namespace Vibify.Posts.Application.Features.Posts.Models;
+
+public record PostQueryResponse(
+	string Id,
+	string UserId,
+	string Title,
+	string Content,
+	string Summary,
+	UserQueryResponse? User,
+	ICollection<PostImageQueryResponse> PostImages,
+	bool IsLikedByCurrentUser,
+	int LikeCount,
+	int CommentCount,
+	DateTimeOffset CreatedAtUtc,
+	DateTimeOffset UpdatedAtUtc);

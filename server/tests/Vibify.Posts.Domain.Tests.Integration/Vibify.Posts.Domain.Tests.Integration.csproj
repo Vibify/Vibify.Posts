@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vibify.Posts.Domain.Tests\Vibify.Posts.Domain.Tests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Common">
+    <Using Include="Vibify.Posts.Tests.Features.Common.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostCommentLikes">
+    <Using Include="Vibify.Posts.Domain.Features.PostCommentLikes.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.PostCommentLikes.Assertions" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.PostCommentLikes.Builders" />
+    <Using Include="Vibify.Posts.Domain.Tests.Integration.Features.PostCommentLikes.Utilities" />
+    <Using Include="Vibify.Posts.Tests.Features.PostCommentLikes.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostComments">
+    <Using Include="Vibify.Posts.Domain.Features.PostComments.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.PostComments.Assertions" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.PostComments.Builders" />
+    <Using Include="Vibify.Posts.Domain.Tests.Integration.Features.PostComments.Utilities" />
+    <Using Include="Vibify.Posts.Tests.Features.PostComments.DataAttributes.Id" />
+    <Using Include="Vibify.Posts.Tests.Features.PostComments.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostImages">
+    <Using Include="Vibify.Posts.Tests.Features.PostImages.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostLikes">
+    <Using Include="Vibify.Posts.Domain.Features.PostLikes.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.PostLikes.Assertions" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.PostLikes.Builders" />
+    <Using Include="Vibify.Posts.Domain.Tests.Integration.Features.PostLikes.Utilities" />
+    <Using Include="Vibify.Posts.Tests.Features.PostLikes.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Posts">
+    <Using Include="Vibify.Posts.Domain.Features.Posts.Models.Requests" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.Posts.Assertions" />
+    <Using Include="Vibify.Posts.Domain.Tests.Features.Posts.Builders" />
+    <Using Include="Vibify.Posts.Domain.Tests.Integration.Features.Posts.Utilities" />
+    <Using Include="Vibify.Posts.Tests.Features.Posts.DataAttributes.Id" />
+    <Using Include="Vibify.Posts.Tests.Features.Posts.Utilities" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Posts.Tests.Features.Users.DataAttributes.Id" />
+    <Using Include="Vibify.Posts.Tests.Features.Users.DataAttributes.Name" />
+    <Using Include="Vibify.Posts.Tests.Features.Users.Utilities" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,74 @@
+using Vibify.Posts.Infrastructure.Tests.Features.Posts.Builders;
+using Vibify.Posts.Tests.Features.Posts.DataAttributes.Title;
+
+namespace Vibify.Posts.Infrastructure.Tests.Integration.Features.Posts.Repositories;
+
+public class GetPostsForUserTotalCountQueryRepositoryIntegrationTests : BasePostInfrastructureQueryIntegrationTest
+{
+	private readonly PostsForUserFilterQueryBuilderFactory _filterQueryBuilderFactory;
+	private readonly PostsForUserFilterQueryBuilder _filterQueryBuilder;
+	private readonly PostsForUserFilterQuery _filterQuery;
+
+	public GetPostsForUserTotalCountQueryRepositoryIntegrationTests(PostsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+		_filterQueryBuilderFactory = new();
+		_filterQueryBuilder = _filterQueryBuilderFactory.Create(Post);
+		_filterQuery = _filterQueryBuilder.Build();
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupGetAllPostsForUserAsync(
+			Users,
+			Posts,
+			PostLikes,
+			PostImages,
+			PostComments,
+			PostCommentLikes,
+			PostCommentImages,
+			CancellationToken);
+	}
+
+	[Fact]
+	public async Task GetTotalCountForUserAsync_ShouldReturnResponse_WhenQueryIsValid()
+	{
+		// Act
+		var response = await Repository.GetTotalCountForUserAsync(_filterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(_filterQuery, Posts);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task GetTotalCountForUserAsync_ShouldReturnResponse_WhenQueryAndUserIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var filterQuery = _filterQueryBuilder.WithUserId(transformer).Build();
+
+		// Act
+		var response = await Repository.GetTotalCountForUserAsync(filterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(filterQuery, Posts);
+	}
+
+	[Theory]
+	[PostTitleNullData]
+	[PostTitleEmptyData]
+	[PostTitleDifferentCaseData]
+	public async Task GetTotalCountForUserAsync_ShouldReturnResponse_WhenQueryAndTitleAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var filterQuery = _filterQueryBuilder.WithTitle(transformer).Build();
+
+		// Act
+		var response = await Repository.GetTotalCountForUserAsync(filterQuery, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(filterQuery, Posts);
+	}
+}

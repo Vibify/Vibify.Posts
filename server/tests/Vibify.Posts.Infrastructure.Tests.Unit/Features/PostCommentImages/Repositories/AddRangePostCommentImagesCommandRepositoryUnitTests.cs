@@ -1,0 +1,23 @@
+using Vibify.Posts.Infrastructure.Tests.Features.PostCommentImages.Assertions;
+
+namespace Vibify.Posts.Infrastructure.Tests.Unit.Features.PostCommentImages.Repositories;
+
+public class AddRangePostCommentImagesCommandRepositoryUnitTests : BasePostCommentImageInfrastructureCommandUnitTest
+{
+	private readonly PostCommentImageCommandRepository _repository;
+
+	public AddRangePostCommentImagesCommandRepositoryUnitTests()
+	{
+		_repository = new(Collection);
+	}
+
+	[Fact]
+	public async Task AddRangeAsync_ShouldCallTheCollectionAddRangeAsync_WhenCommandIsValid()
+	{
+		// Act
+		await _repository.AddRangeAsync(PostCommentImages, CancellationToken);
+
+		// Assert
+		await Collection.ShouldHaveReceivedOneAddRangeAsync(PostCommentImages, CancellationToken);
+	}
+}

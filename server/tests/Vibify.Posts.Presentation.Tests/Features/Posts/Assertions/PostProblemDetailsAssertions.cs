@@ -1,0 +1,58 @@
+using Vibify.Posts.Domain.Features.Posts.Utilities;
+using Vibify.Posts.Presentation.Tests.Features.Users.Assertions;
+
+namespace Vibify.Posts.Presentation.Tests.Features.Posts.Assertions;
+
+public static class PostProblemDetailsAssertions
+{
+	extension(ApplicationProblemDetails problemDetails)
+	{
+		public void ShouldSatisfyUserNotFound(
+		AddPostApiRequest request)
+		{
+			problemDetails.ShouldSatisfyUserNotFound(
+				request,
+				r => r.UserId);
+		}
+
+		public void ShouldSatisfyUserNotFound(
+			GetAllPostsForUserApiRequest request)
+		{
+			problemDetails.ShouldSatisfyUserNotFound(
+				request,
+				r => r.UserId);
+		}
+
+		public void ShouldSatisfyPostNotFound(
+			UpdatePostApiRequest request)
+		{
+			problemDetails.ShouldSatisfyPostNotFound(
+				request,
+				r => r.Id);
+		}
+
+		public void ShouldSatisfyPostNotFound(
+			GetPostByIdApiRequest request)
+		{
+			problemDetails.ShouldSatisfyPostNotFound(
+				request,
+				r => r.Id);
+		}
+
+		public void ShouldSatisfyPostNotFound(
+			DeletePostApiRequest request)
+		{
+			problemDetails.ShouldSatisfyPostNotFound(
+				request,
+				r => r.Id);
+		}
+
+		internal void ShouldSatisfyPostNotFound<TRequest>(
+			TRequest request,
+			Func<TRequest, string> idPropertyExpression)
+		{
+			problemDetails.ShouldSatisfyNotFound(
+				PostExceptionErrorMessages.GetNotFoundMessage(new(idPropertyExpression(request))));
+		}
+	}
+}

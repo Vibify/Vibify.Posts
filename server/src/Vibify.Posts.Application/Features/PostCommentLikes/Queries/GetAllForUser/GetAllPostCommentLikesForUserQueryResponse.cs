@@ -1,0 +1,3 @@
+namespace Vibify.Posts.Application.Features.PostCommentLikes.Queries.GetAllForUser;
+
+public record GetAllPostCommentLikesForUserQueryResponse(PostCommentLikeCollectionQueryResponse Response);

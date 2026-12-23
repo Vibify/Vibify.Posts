@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Vibify.Common.Application\Vibify.Common.Application.csproj" />
+    <ProjectReference Include="..\Vibify.Posts.Domain\Vibify.Posts.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Label="Users">
+    <Using Include="Vibify.Posts.Application.Features.Users.Abstractions" />
+    <Using Include="Vibify.Posts.Application.Features.Users.Extensions" />
+    <Using Include="Vibify.Posts.Application.Features.Users.Models" />
+  </ItemGroup>
+
+  <ItemGroup Label="Posts">
+    <Using Include="Vibify.Posts.Application.Features.Posts.Extensions" />
+    <Using Include="Vibify.Posts.Application.Features.Posts.Models" />
+    <Using Include="Vibify.Posts.Domain.Features.Posts.Abstractions" />
+    <Using Include="Vibify.Posts.Domain.Features.Posts.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostLikes">
+    <Using Include="Vibify.Posts.Application.Features.PostLikes.Extensions" />
+    <Using Include="Vibify.Posts.Application.Features.PostLikes.Models" />
+    <Using Include="Vibify.Posts.Domain.Features.PostLikes.Abstractions" />
+    <Using Include="Vibify.Posts.Domain.Features.PostLikes.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostComments">
+    <Using Include="Vibify.Posts.Application.Features.PostComments.Extensions" />
+    <Using Include="Vibify.Posts.Application.Features.PostComments.Models" />
+    <Using Include="Vibify.Posts.Domain.Features.PostComments.Abstractions" />
+    <Using Include="Vibify.Posts.Domain.Features.PostComments.Models.Requests" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostImages">
+    <Using Include="Vibify.Posts.Application.Features.PostImages.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostCommentImages">
+    <Using Include="Vibify.Posts.Application.Features.PostCommentImages.Extensions" />
+  </ItemGroup>
+
+  <ItemGroup Label="PostCommentLikes">
+    <Using Include="Vibify.Posts.Application.Features.PostCommentLikes.Models" />
+    <Using Include="Vibify.Posts.Domain.Features.PostCommentLikes.Abstractions" />
+    <Using Include="Vibify.Posts.Domain.Features.PostCommentLikes.Models.Requests" />
+  </ItemGroup>
+
+</Project>

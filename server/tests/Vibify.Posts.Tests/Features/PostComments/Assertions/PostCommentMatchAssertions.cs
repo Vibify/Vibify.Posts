@@ -1,0 +1,24 @@
+using Vibify.Posts.Tests.Features.PostComments.Assertions;
+using Vibify.Posts.Tests.Features.PostLikes.Assertions;
+using Vibify.Posts.Tests.Features.Posts.Assertions;
+
+namespace Vibify.Posts.Tests.Features.PostComments.Assertions;
+
+public static class PostCommentMatchAssertions
+{
+	extension(PostComment p)
+	{
+		public void ShouldSatisfy(PostComment postComment)
+		{
+			p.ShouldSatisfy(u => u.Matches(postComment));
+		}
+	}
+
+	extension(ICollection<PostComment> p)
+	{
+		public void ShouldSatisfy(ICollection<PostComment> postComments)
+		{
+			p.ShouldSatisfy(u => u.Matches(postComments));
+		}
+	}
+}

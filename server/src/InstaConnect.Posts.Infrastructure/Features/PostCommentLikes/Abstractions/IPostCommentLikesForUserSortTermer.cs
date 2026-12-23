@@ -1,3 +1,0 @@
-namespace InstaConnect.Posts.Infrastructure.Features.PostCommentLikes.Abstractions;
-
-public interface IPostCommentLikesForUserSortTermer : ISortTermer<PostCommentLikesForUserSortTerm, PostCommentLikeResponse>;

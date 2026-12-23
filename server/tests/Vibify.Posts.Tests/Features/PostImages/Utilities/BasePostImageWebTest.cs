@@ -1,0 +1,11 @@
+namespace Vibify.Posts.Tests.Features.PostImages.Utilities;
+
+public abstract class BasePostImageWebTest : BasePostImageTest, IClassFixture<PostsWebApplicationFactory>
+{
+	protected IServiceScope ServiceScope { get; }
+
+	protected BasePostImageWebTest(PostsWebApplicationFactory webApplicationFactory)
+	{
+		ServiceScope = webApplicationFactory.Services.CreateScope();
+	}
+}

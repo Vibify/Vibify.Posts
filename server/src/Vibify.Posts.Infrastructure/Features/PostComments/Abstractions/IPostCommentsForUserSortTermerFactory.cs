@@ -1,0 +1,4 @@
+namespace Vibify.Posts.Infrastructure.Features.PostComments.Abstractions;
+
+public interface IPostCommentsForUserSortTermerFactory
+	: ISortTermerFactory<PostCommentsForUserSortTerm, IPostCommentsForUserSortTermer, PostCommentResponse>;

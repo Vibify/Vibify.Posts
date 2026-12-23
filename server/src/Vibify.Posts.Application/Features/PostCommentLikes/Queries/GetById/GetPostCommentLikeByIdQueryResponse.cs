@@ -1,0 +1,3 @@
+namespace Vibify.Posts.Application.Features.PostCommentLikes.Queries.GetById;
+
+public record GetPostCommentLikeByIdQueryResponse(PostCommentLikeQueryResponse Response);

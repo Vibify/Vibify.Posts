@@ -1,0 +1,57 @@
+
+
+namespace Vibify.Posts.Infrastructure.Tests.Integration.Features.Users.Repositories;
+
+public class UserExistsByIdCommandRepositoryIntegrationTests : BaseUserInfrastructureCommandIntegrationTest
+{
+	public UserExistsByIdCommandRepositoryIntegrationTests(PostsWebApplicationFactory webApplicationFactory)
+		: base(webApplicationFactory)
+	{
+	}
+
+	public override async Task InitializeAsync()
+	{
+		await ServiceScope.SetupGetUserByIdAsync(User, CancellationToken);
+	}
+
+	[Fact]
+	public async Task ExistsByIdAsync_ShouldReturnNull_WhenIdIsInvalid()
+	{
+		// Arrange
+		await ServiceScope.DeleteAsync(User, CancellationToken);
+
+		// Act
+		var response = await Repository.ExistsByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(UserId, user);
+	}
+
+	[Fact]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandIsValid()
+	{
+		// Act
+		var response = await Repository.ExistsByIdAsync(UserId, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(UserId, user);
+	}
+
+	[Theory]
+	[UserIdDifferentCaseData]
+	public async Task ExistsByIdAsync_ShouldReturnResponse_WhenCommandAndIdAreValid(
+		IStringTransformer transformer)
+	{
+		// Arrange
+		var id = UserIdBuilder.WithId(transformer).Build();
+
+		// Act
+		var response = await Repository.ExistsByIdAsync(id, CancellationToken);
+		var user = await ServiceScope.GetByIdAsync(UserId, CancellationToken);
+
+		// Assert
+		response.ShouldSatisfy(id, user);
+	}
+}
