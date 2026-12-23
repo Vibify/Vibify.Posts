@@ -1,4 +1,4 @@
-# <img src="https://raw.githubusercontent.com/Vibify/.github/master/assets/logo.svg" alt="" width="40" align="center"> Vibify.Posts
+# <img src="https://raw.githubusercontent.com/Vibify/.github/master/assets/logo.svg" alt="" width="40" align="top"> Vibify.Posts
 
 [![CI](https://github.com/Vibify/Vibify.Posts/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/Vibify/Vibify.Posts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
