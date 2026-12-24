@@ -1,5 +1,3 @@
-# Runs only this service, built from source, with light single-node dependencies.
-# The whole platform runs from https://github.com/Vibify/Vibify.Infrastructure.
 name: vibify-posts
 
 include:
@@ -47,7 +45,6 @@ services:
     ports:
       - "127.0.0.1:8082:80"
 
-  # Creates the users that this service receives through Kafka.
   identity-svc:
     <<: *service
     image: ${DOCKER_REGISTRY-ghcr.io/vibify/}identity-svc:${IDENTITY_VERSION:-1.0.1}
