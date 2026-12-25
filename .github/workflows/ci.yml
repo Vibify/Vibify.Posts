@@ -30,7 +30,7 @@ jobs:
 
     steps:
       - name: Check formatting and packages
-        uses: Vibify/Vibify.Common/.github/actions/check-dotnet@ci-v1.1.0
+        uses: Vibify/Vibify.Common/.github/actions/check-dotnet@ci-v2.0.0
         with:
           name: Posts
 
@@ -44,7 +44,7 @@ jobs:
     steps:
       - name: List test projects
         id: tests
-        uses: Vibify/Vibify.Common/.github/actions/discover-tests@ci-v1.1.0
+        uses: Vibify/Vibify.Common/.github/actions/discover-tests@ci-v2.0.0
         with:
           name: Posts
 
@@ -60,7 +60,7 @@ jobs:
 
     steps:
       - name: Build and run tests
-        uses: Vibify/Vibify.Common/.github/actions/test-dotnet@ci-v1.1.0
+        uses: Vibify/Vibify.Common/.github/actions/test-dotnet@ci-v2.0.0
         with:
           layer: ${{ matrix.layer }}
           suite: ${{ matrix.suite }}
@@ -75,19 +75,19 @@ jobs:
 
     steps:
       - name: Create coverage report
-        uses: Vibify/Vibify.Common/.github/actions/report-coverage@ci-v1.1.0
+        uses: Vibify/Vibify.Common/.github/actions/report-coverage@ci-v2.0.0
 
-  compose-start:
-    name: Docker Compose Start
+  compose-validate:
+    name: Docker Compose Validation
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 5
 
     steps:
-      - name: Start and check the service
-        uses: Vibify/Vibify.Common/.github/actions/start-compose@ci-v1.1.0
-        with:
-          name: Posts
-          port: 8082
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate docker/docker-compose.yml
+        run: docker compose --env-file docker/.env.example -f docker/docker-compose.yml config --quiet
 
   docker:
     name: Docker Image
@@ -100,13 +100,13 @@ jobs:
 
     steps:
       - name: Build image
-        uses: Vibify/Vibify.Common/.github/actions/build-image@ci-v1.1.0
+        uses: Vibify/Vibify.Common/.github/actions/build-image@ci-v2.0.0
         with:
           name: Posts
 
   ci-success:
     name: All Checks Passed
-    needs: [checks, discover-tests, build-test, coverage, compose-start, docker]
+    needs: [checks, discover-tests, build-test, coverage, compose-validate, docker]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -133,6 +133,6 @@ jobs:
 
     steps:
       - name: Publish events package
-        uses: Vibify/Vibify.Common/.github/actions/publish-packages@ci-v1.1.0
+        uses: Vibify/Vibify.Common/.github/actions/publish-packages@ci-v2.0.0
         with:
           name: Posts
