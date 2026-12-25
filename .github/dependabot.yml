@@ -10,9 +10,7 @@ registries:
 updates:
   - package-ecosystem: github-actions
     target-branch: development
-    directories:
-      - /
-      - /.github/actions/*
+    directory: /
     schedule:
       interval: weekly
     groups:
