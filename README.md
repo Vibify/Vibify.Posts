@@ -17,19 +17,28 @@ export VIBIFY_PACKAGES_TOKEN=<token>            # Linux and macOS
 
 ## Run
 
-```bash
-docker compose up --build
-```
+1. Create `docker/.env` from the template and fill in your values:
 
-This builds Posts from source and starts one each of MongoDB, Redis, Kafka and Kafka Connect, plus the published Identity service so that users exist. It starts without configuration, but posts and comments can only be saved with an Anthropic key. Copy `.env.example` to `.env` and fill it in to enable AI, images and emails.
+   ```bash
+   cp docker/.env.example docker/.env
+   ```
+
+2. Start it:
+
+   ```bash
+   docker compose -f docker/docker-compose.yml up --build
+   ```
+
+This builds Posts from source and runs the published Identity image, so that users exist. The databases, Kafka and Grafana come from [the shared file in Vibify.Common](https://github.com/Vibify/Vibify.Common/blob/master/docker/docker-compose.yml). It starts with the values from the template, but emails need a [SendGrid](https://sendgrid.com/) key and images a [Cloudinary](https://cloudinary.com/) account, and saving posts and comments also needs an [Anthropic](https://platform.claude.com/) key.
 
 | Endpoint | Address |
 |---|---|
 | Posts | http://localhost:8082 |
 | Identity | http://localhost:8081 |
-| MongoDB, Redis, Kafka | localhost:27017, localhost:6379, localhost:9094 (user and password `vibify`) |
+| Grafana (logs, traces, metrics) | http://localhost:3000 |
+| MongoDB, Redis, Kafka | localhost:27017, localhost:6379, localhost:9094 |
 
-The service repositories share these ports, so stop one stack before starting another. To run the whole platform, use [the full stack in Vibify.Common](https://github.com/Vibify/Vibify.Common/tree/master/infrastructure).
+All Vibify repositories share these ports, so stop one before starting another. To run the whole platform, follow [Vibify.Gateway](https://github.com/Vibify/Vibify.Gateway#run).
 
 ## Development
 
@@ -60,7 +69,7 @@ Push a `server-v<version>` tag, for example `server-v1.1.0`. CI then publishes t
 
 | Repository | Purpose |
 |---|---|
-| [Vibify.Common](https://github.com/Vibify/Vibify.Common) | Shared building blocks and test helpers, published as NuGet packages, and the Docker Compose stacks that run the platform |
+| [Vibify.Common](https://github.com/Vibify/Vibify.Common) | Shared building blocks and test helpers, published as NuGet packages, and the shared Docker Compose file |
 | [Vibify.Identity](https://github.com/Vibify/Vibify.Identity) | Users, authentication (JWT and refresh tokens), email confirmation and password reset |
 | [Vibify.Chats](https://github.com/Vibify/Vibify.Chats) | Chats and real-time messaging (SignalR) |
 | [Vibify.Follows](https://github.com/Vibify/Vibify.Follows) | Follower relationships and real-time follow notifications (SignalR) |
