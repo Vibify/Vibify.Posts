@@ -1,7 +1,7 @@
 name: vibify-posts
 
 include:
-  - https://github.com/Vibify/Vibify.Common.git#infrastructure-v1.1.0:infrastructure/compose.dev.yaml
+  - https://github.com/Vibify/Vibify.Common.git#infrastructure-v1.1.1:infrastructure/compose.dev.yaml
 
 x-environment: &environment
   ASPNETCORE_ENVIRONMENT: Docker
