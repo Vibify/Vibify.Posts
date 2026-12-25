@@ -17,28 +17,122 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  VIBIFY_PACKAGES_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
-  ci:
-    name: CI
-    uses: Vibify/Vibify.Common/.github/workflows/dotnet-service.yml@ci-v1.0.0
+  checks:
+    name: Code Style & Security Audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Check formatting and packages
+        uses: Vibify/Vibify.Common/.github/actions/check-dotnet@ci-v1.1.0
+        with:
+          name: Posts
+
+  discover-tests:
+    name: Discover Tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tests: ${{ steps.tests.outputs.tests }}
+
+    steps:
+      - name: List test projects
+        id: tests
+        uses: Vibify/Vibify.Common/.github/actions/discover-tests@ci-v1.1.0
+        with:
+          name: Posts
+
+  build-test:
+    name: Build & Test (${{ matrix.layer }} ${{ matrix.suite }})
+    needs: discover-tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover-tests.outputs.tests) }}
+
+    steps:
+      - name: Build and run tests
+        uses: Vibify/Vibify.Common/.github/actions/test-dotnet@ci-v1.1.0
+        with:
+          layer: ${{ matrix.layer }}
+          suite: ${{ matrix.suite }}
+          project: ${{ matrix.project }}
+
+  coverage:
+    name: Code Coverage
+    needs: build-test
+    if: ${{ !cancelled() && (needs.build-test.result == 'success' || needs.build-test.result == 'failure') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Create coverage report
+        uses: Vibify/Vibify.Common/.github/actions/report-coverage@ci-v1.1.0
+
+  compose-start:
+    name: Docker Compose Start
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Start and check the service
+        uses: Vibify/Vibify.Common/.github/actions/start-compose@ci-v1.1.0
+        with:
+          name: Posts
+          port: 8082
+
+  docker:
+    name: Docker Image
+    needs: [checks, build-test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
-    with:
-      name: Posts
-      port: 8082
+
+    steps:
+      - name: Build image
+        uses: Vibify/Vibify.Common/.github/actions/build-image@ci-v1.1.0
+        with:
+          name: Posts
 
   ci-success:
     name: All Checks Passed
-    needs: ci
+    needs: [checks, discover-tests, build-test, coverage, compose-start, docker]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
     steps:
-      - name: Check CI result
+      - name: Check job results
         env:
-          RESULT: ${{ needs.ci.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "CI result: $RESULT"
-          [[ "$RESULT" == "success" ]]
+          echo "Job results: $RESULTS"
+          if [[ " $RESULTS " == *" failure "* || " $RESULTS " == *" cancelled "* ]]; then
+            exit 1
+          fi
+
+  publish:
+    name: Publish Packages
+    needs: ci-success
+    if: ${{ !cancelled() && needs.ci-success.result == 'success' && github.event_name == 'push' && github.ref_type == 'tag' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Publish events package
+        uses: Vibify/Vibify.Common/.github/actions/publish-packages@ci-v1.1.0
+        with:
+          name: Posts
