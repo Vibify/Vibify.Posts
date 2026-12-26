@@ -16,6 +16,7 @@
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <IsPackable>false</IsPackable>
     <FluentAssertionsSkill>false</FluentAssertionsSkill>
   </PropertyGroup>
 
@@ -40,25 +41,8 @@
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
   </ItemGroup>
 
-  <PropertyGroup Label="Package">
-    <IsPackable>false</IsPackable>
-    <IsPackable Condition="$(MSBuildProjectName.EndsWith('.Events'))">true</IsPackable>
-    <Authors>Vibify</Authors>
-    <Description>$(MSBuildProjectName) package of the Vibify platform.</Description>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageProjectUrl>https://github.com/Vibify/Vibify.Posts</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/Vibify/Vibify.Posts</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
-  </PropertyGroup>
-
-  <ItemGroup Condition="'$(IsPackable)' == 'true'">
-    <None Include="$(MSBuildThisFileDirectory)../README.md" Pack="true" PackagePath="/" Visible="false" />
-  </ItemGroup>
-
   <PropertyGroup Condition="'$(IsTestRunnerProject)' == 'true'">
     <Nullable>disable</Nullable>
-    <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <ThreadPoolMinThreads>64</ThreadPoolMinThreads>
   </PropertyGroup>
@@ -84,11 +68,6 @@
   <PropertyGroup Condition="!$(MSBuildProjectName.StartsWith('Vibify.Common.'))">
     <ProjectLayer>$([System.Text.RegularExpressions.Regex]::Replace($(MSBuildProjectName), '^Vibify\.[A-Za-z]+\.', ''))</ProjectLayer>
   </PropertyGroup>
-
-  <ItemGroup Label="Common" Condition="'$(IsTestCodeProject)' != 'true' And !$(MSBuildProjectName.EndsWith('.Events'))">
-    <Using Include="Mapster" />
-    <Using Include="Microsoft.Extensions.DependencyInjection" />
-  </ItemGroup>
 
   <ItemGroup Label="Tests" Condition="'$(ProjectLayer)' == 'Tests'">
     <Using Include="Microsoft.Extensions.DependencyInjection" />

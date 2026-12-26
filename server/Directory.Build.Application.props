@@ -1,6 +1,8 @@
 <Project>
   <ItemGroup Label="Application" Condition="'$(ProjectLayer)' == 'Application'">
     <Using Include="FluentValidation" />
+    <Using Include="Mapster" />
+    <Using Include="Microsoft.Extensions.DependencyInjection" />
     <Using Include="Vibify.Common.Application.Features.Requests.Abstractions" />
     <Using Include="Vibify.Common.Domain.Features.Mappers.Abstractions" />
     <Using Include="Vibify.Common.Domain.Features.Requests.Models" />
