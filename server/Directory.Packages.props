@@ -5,7 +5,7 @@
   </PropertyGroup>
   <PropertyGroup Label="Vibify">
     <VibifyCommonVersion>1.0.5</VibifyCommonVersion>
-    <VibifyIdentityEventsVersion>1.0.2</VibifyIdentityEventsVersion>
+    <VibifyIdentityEventsVersion>1.0.3</VibifyIdentityEventsVersion>
   </PropertyGroup>
   <ItemGroup Label="Vibify">
     <PackageVersion Include="Vibify.Common.Application" Version="$(VibifyCommonVersion)" />
